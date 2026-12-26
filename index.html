@@ -8,27 +8,2215 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="سايبر" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <title>سايبر — الأمن السيبراني من تحت الصفر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, sans-serif; background: #F7F6F2; color: #14171C; padding: 2rem; text-align: center; direction: rtl; }
-    h1 { margin-bottom: 1rem; }
-    p { line-height: 1.6; }
-    .note { background: #fff; border-radius: 12px; padding: 1.5rem; margin-top: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    :root, [data-theme="light"] {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F1EFE9;
+      --surface-hover: #E9E6DD;
+      --border: #E4E1D9;
+      --border-strong: #CDC7BA;
+      --text: #15181C;
+      --text-2: #4A525C;
+      --text-muted: #767E88;
+
+      --accent: #14171C;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #ECEAE3;
+
+      --amber-bg: #FCF6EC;
+      --amber-border: #EDD5B0;
+      --amber-text: #8F4F08;
+      --amber-dot: #C97A16;
+
+      --teal-bg: #EFF8F5;
+      --teal-border: #BCE0D4;
+      --teal-text: #0F5C52;
+
+      --rose-bg: #FCF1F3;
+      --rose-border: #EFC6CE;
+      --rose-text: #991B36;
+
+      --slate-bg: #11151B;
+      --slate-surface: #1A2029;
+      --slate-text: #ECEFF4;
+      --slate-muted: #9AA5B4;
+      --slate-gold: #E8B86D;
+
+      --shadow-sm: 0 1px 2px rgba(20, 23, 28, 0.04);
+      --shadow-md: 0 10px 30px rgba(20, 23, 28, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --sidebar-w: 286px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0E1116;
+      --surface: #151922;
+      --surface-soft: #1B212C;
+      --surface-hover: #222937;
+      --border: #252C3A;
+      --border-strong: #364053;
+      --text: #EDEFF3;
+      --text-2: #B3BCC9;
+      --text-muted: #7E899A;
+
+      --accent: #EDEFF3;
+      --accent-ink: #0E1116;
+      --accent-soft: #202734;
+
+      --amber-bg: #1F1912;
+      --amber-border: #4A3820;
+      --amber-text: #E8B872;
+      --amber-dot: #D99B43;
+
+      --teal-bg: #111E1B;
+      --teal-border: #22443B;
+      --teal-text: #7BD1B8;
+
+      --rose-bg: #221418;
+      --rose-border: #4D242E;
+      --rose-text: #EC8FA3;
+
+      --slate-bg: #090C10;
+      --slate-surface: #131822;
+      --slate-text: #EDEFF3;
+      --slate-muted: #8C97A8;
+      --slate-gold: #E8B86D;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; direction: ltr; unicode-bidi: isolate; }
+    .ltr { direction: ltr; unicode-bidi: isolate; }
+    code.inline {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 0.85em;
+      font-weight: 500;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.08em 0.4em;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .app { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+    .brand-row {
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-name { font-weight: 700; font-size: 16px; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); line-height: 1.3; }
+
+    .icon-btn {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-soft); color: var(--text); }
+
+    .sidebar-progress { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .prog-meta strong { color: var(--text); font-weight: 600; }
+    .prog-track { height: 5px; background: var(--surface-soft); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--amber-dot); border-radius: 99px; transition: width 0.35s ease; }
+
+    .mode-nav { padding: 12px 12px 8px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .mode-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .mode-btn.active { background: var(--accent-soft); border-color: var(--border); color: var(--text); font-weight: 600; }
+
+    .sidebar-section-label { padding: 10px 20px 6px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .lesson-list { flex: 1; overflow-y: auto; padding: 4px 12px 16px; }
+    .lesson-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      margin-bottom: 3px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .lesson-item:hover { background: var(--surface-soft); color: var(--text); }
+    .lesson-item.active { background: var(--accent); color: var(--accent-ink); }
+    .lesson-num {
+      width: 24px; height: 24px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .lesson-item.active .lesson-num { background: rgba(255,255,255,0.16); color: var(--accent-ink); }
+    [data-theme="dark"] .lesson-item.active .lesson-num { background: rgba(0,0,0,0.14); }
+    .lesson-item.done .lesson-num { background: var(--teal-bg); color: var(--teal-text); border: 1px solid var(--teal-border); }
+    .lesson-item.active.done .lesson-num { background: var(--amber-dot); color: #fff; border-color: transparent; }
+    .lesson-item-text { min-width: 0; flex: 1; }
+    .lesson-item-title { font-size: 13px; font-weight: 600; line-height: 1.35; }
+    .lesson-item-sub { font-size: 11px; opacity: 0.72; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .sidebar-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Mobile top bar */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0; z-index: 30;
+      background: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    [data-theme="dark"] .mobile-bar { background: rgba(14, 17, 22, 0.92); }
+    .mobile-actions { display: flex; align-items: center; gap: 8px; }
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.44);
+      z-index: 35;
+      backdrop-filter: blur(2px);
+    }
+    .drawer-backdrop.open { display: block; }
+
+    /* Main Content */
+    .main { flex: 1; margin-right: var(--sidebar-w); min-width: 0; }
+    .container {
+      width: 100%;
+      max-width: 810px;
+      margin: 0 auto;
+      padding: 40px 28px 90px;
+      animation: fadeUp 0.22s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--amber-text);
+      margin-bottom: 10px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber-dot); }
+    .head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    .page-title { font-size: clamp(24px, 3.2vw, 31px); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+    .page-subtitle { font-size: 15px; color: var(--text-2); margin-bottom: 20px; line-height: 1.8; }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      margin-top: 4px;
+    }
+    .done-toggle:hover { border-color: var(--text); color: var(--text); }
+    .done-toggle.is-done { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal-text); }
+
+    /* Jump bar inside each deep lecture */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .jump-pill {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+    .jump-pill:hover { background: var(--surface-soft); color: var(--text); border-color: var(--border-strong); }
+
+    /* Sections */
+    .sec { margin-bottom: 34px; scroll-margin-top: 80px; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .sec-title { font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.4; }
+
+    .prose-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .prose-card p + p { margin-top: 12px; }
+    .prose-card strong { font-weight: 700; }
+
+    .analogy-card {
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--text);
+    }
+    .analogy-card strong { color: var(--teal-text); }
+
+    .trap-card {
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+    .trap-card strong { color: var(--rose-text); }
+
+    .source-note {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+
+    .doctor-card {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 14px;
+    }
+    .doctor-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: rgba(201, 122, 22, 0.14);
+      color: var(--amber-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .doctor-q { font-size: 13.5px; font-weight: 700; color: var(--amber-text); margin-bottom: 4px; }
+    .doctor-a { font-size: 14.5px; color: var(--text); line-height: 1.8; }
+
+    /* Grids */
+    .tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .duo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .tri-card, .duo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tri-card.teal, .duo-card.teal { border-top: 3px solid #0F766E; }
+    .tri-card.amber, .duo-card.amber { border-top: 3px solid #C97A16; }
+    .tri-card.rose, .duo-card.rose { border-top: 3px solid #BE123C; }
+    .tri-card h4, .duo-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .tri-card p, .duo-card p { font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
+    .mech {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--text);
+      direction: ltr;
+    }
+
+    /* Clean bullets */
+    .clean-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .clean-list h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .clean-list ul { list-style: none; display: grid; gap: 8px; }
+    .clean-list li {
+      position: relative;
+      padding-right: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.75;
+    }
+    .clean-list li::before {
+      content: '';
+      position: absolute;
+      right: 0; top: 10px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--amber-dot);
+    }
+    .clean-list ol { padding-right: 20px; display: grid; gap: 7px; }
+    .clean-list ol li { padding-right: 4px; }
+    .clean-list ol li::before { display: none; }
+
+    /* Tables */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+    .table-title {
+      padding: 11px 16px;
+      background: var(--slate-bg);
+      color: var(--slate-text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .table-scroll { overflow-x: auto; }
+    table.clean { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.clean th {
+      text-align: right;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.clean td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    table.clean tr:last-child td { border-bottom: none; }
+
+    /* Pills */
+    .token-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .token-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 12px 4px 7px;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .token-pill code {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    /* Collapsible deep-check (for Test Yourself inside lectures) */
+    details.quiz-inline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    details.quiz-inline summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+    }
+    details.quiz-inline summary::-webkit-details-marker { display: none; }
+    details.quiz-inline summary::after { content: ' (اضغط للإجابة)'; font-size: 12px; font-weight: 500; color: var(--amber-text); }
+    details.quiz-inline[open] summary::after { content: ''; }
+    details.quiz-inline .ans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--teal-text);
+      font-weight: 600;
+    }
+
+    /* Labs */
+    .sub-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sub-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+
+    .pw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+    .pw-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      direction: ltr;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.14s ease;
+    }
+    .pw-btn:hover:not(:disabled) { border-color: var(--text); background: var(--surface-hover); }
+    .pw-btn.picked { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal-text); }
+    .pw-order-badge { position: absolute; top: 6px; right: 8px; font-size: 11px; font-weight: 700; }
+
+    .ports-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .port-tile {
+      padding: 16px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .port-tile:hover { background: var(--surface-soft); }
+    .port-tile.active { background: var(--slate-bg); border-color: var(--slate-bg); color: var(--slate-text); }
+    .port-num { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; direction: ltr; }
+    .port-name { font-size: 12.5px; opacity: 0.78; font-family: 'JetBrains Mono', monospace; }
+
+    /* Ethical Lab */
+    .eth-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .eth-row:last-child { border-bottom: none; }
+    .eth-q { font-size: 14px; font-weight: 600; flex: 1; min-width: 210px; }
+    .eth-btns { display: flex; gap: 6px; }
+    .eth-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .eth-btn.yes.active { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal-text); }
+    .eth-btn.unsure.active { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .eth-btn.no.active { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .eth-verdict {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid var(--border);
+    }
+    .eth-verdict.go { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal-text); }
+    .eth-verdict.wait { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .eth-verdict.stop { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+
+    /* Quiz */
+    .filter-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .pill-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-src {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--amber-text);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+    .quiz-q { font-size: 16.5px; font-weight: 600; line-height: 1.55; margin-bottom: 16px; direction: ltr; text-align: left; }
+    .quiz-opts { display: grid; gap: 10px; }
+    .quiz-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      direction: ltr;
+      padding: 13px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-soft); }
+    .quiz-opt.correct { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal-text); font-weight: 600; }
+    .quiz-opt.wrong { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .opt-letter {
+      width: 24px; height: 24px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .quiz-fb {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .quiz-fb .trap-line { color: var(--rose-text); margin-top: 4px; font-size: 13px; }
+
+    /* Flashcards */
+    .card-stage { perspective: 1200px; margin-bottom: 16px; }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 295px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+    .card-face.back { transform: rotateY(180deg); background: var(--amber-bg); border-color: var(--amber-border); }
+    .card-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .card-face.back .card-top { color: var(--amber-text); }
+    .card-center { text-align: center; font-size: clamp(17.5px, 2.3vw, 21px); font-weight: 600; line-height: 1.55; padding: 14px 0; }
+    .card-note {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-2);
+      background: rgba(255,255,255,0.48);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    [data-theme="dark"] .card-note { background: rgba(0,0,0,0.24); }
+    .card-foot-hint { text-align: center; font-size: 12px; color: var(--text-muted); }
+    .card-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .act-btn {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .act-btn.good { background: var(--teal-bg); border-color: var(--teal-border); color: var(--teal-text); }
+    .act-btn.again { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+
+    /* Cheat Sheet */
+    .qa-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .qa-row { padding: 15px 20px; border-bottom: 1px solid var(--border); }
+    .qa-row:last-child { border-bottom: none; }
+    .qa-q { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+    .qa-a { font-size: 14px; color: var(--text-2); line-height: 1.75; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .vocab-card { background: var(--slate-bg); color: var(--slate-text); border-radius: var(--radius-md); padding: 15px 12px; text-align: center; }
+    .vocab-card .en { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; color: var(--slate-gold); margin-bottom: 4px; direction: ltr; }
+    .vocab-card .ar { font-size: 12px; color: var(--slate-muted); }
+
+    .heart-note {
+      margin-top: 22px;
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+    .heart-note strong { color: var(--teal-text); }
+
+    /* Footer Nav */
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .nav-step-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-step-btn:hover:not(:disabled) { background: var(--surface-soft); }
+    .nav-step-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .nav-step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .kbd-hint { font-size: 11.5px; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(100%); box-shadow: -12px 0 40px rgba(0,0,0,0.16); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-right: 0; }
+      .mobile-bar { display: flex; }
+      .container { padding: 24px 16px 68px; }
+      .tri-grid, .duo-grid, .pw-grid { grid-template-columns: 1fr; }
+      .ports-grid, .vocab-grid { grid-template-columns: repeat(2, 1fr); }
+      .head-row { flex-direction: column; gap: 10px; }
+      .kbd-hint { display: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>سايبر — الأمن السيبراني من تحت الصفر</h1>
-  <p>التطبيق الكامل جاهز. عشان يظهر المحتوى الكامل للمحاضرات، ارفع ملف <strong>index.html</strong> الأصلي من الـ zip على الريبو (Add file → Upload files).</p>
-  <div class="note">
-    <p>الـ manifest و الـ service worker موجودين.</p>
-    <p>بعد رفع الـ index الكامل والأيقونات، التطبيق هيشتغل كامل.</p>
+  <div class="app">
+    <div class="drawer-backdrop" id="backdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="brand-name">سايبر</div>
+            <div class="brand-sub">الشرح العميق • 339 صفحة</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="theme-btn" title="تغيير المظهر" aria-label="تغيير المظهر"></button>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="prog-meta">
+          <span>تقدّمك في المنهج</span>
+          <strong id="prog-label">0 / 5</strong>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      </div>
+
+      <nav class="mode-nav" aria-label="الأقسام">
+        <button class="mode-btn active" data-view="lessons">المحاضرات</button>
+        <button class="mode-btn" data-view="lab">المختبر</button>
+        <button class="mode-btn" data-view="cards">الكروت (25)</button>
+        <button class="mode-btn" data-view="cheat">البرشامة</button>
+      </nav>
+
+      <div class="sidebar-section-label">الـ 5 محاضرات الكاملة</div>
+      <div class="lesson-list" id="lesson-list"></div>
+
+      <div class="sidebar-foot">
+        Cisco Intro to Cybersecurity v2.1<br>
+        2026–2027 • د. أماني عرفة
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="mobile-bar">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="brand-name" style="font-size:15px;">سايبر</div>
+            <div class="brand-sub" id="mobile-sub">محاضرة 1 من 5</div>
+          </div>
+        </div>
+        <div class="mobile-actions">
+          <button class="icon-btn" id="mob-theme-btn" aria-label="تغيير المظهر"></button>
+          <button class="icon-btn" id="menu-btn" aria-label="فتح القائمة">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="container" id="view-root"></main>
+    </div>
   </div>
+
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+    const STORE_KEY = 'cyber_sefr_deep_v2';
+
+    const LECTURES = [
+      {
+        id: 1,
+        code: 'L1',
+        pages: 34,
+        enTitle: 'The Need for Cybersecurity',
+        arTitle: 'أهمية الأمن السيبراني والمفاهيم الأساسية',
+        subtitle: 'شرح عميق لكل نقطة في الـ 34 صفحة: أهداف الكورس، مثلث CIA، القاموس الأساسي، البيانات الشخصية والمؤسسية، أشهر الاختراقات، أنواع المهاجمين، والتهديدات الداخلية والحرب السيبرانية.',
+        sections: [
+          {
+            id: 'l1-overview',
+            num: '01',
+            title: 'يعني إيه أمن سيبراني أصلاً؟ (وليه بندرسه)',
+            html: `
+              <div class="analogy-card"><strong>تخيّل الموقف:</strong> في عالمنا الحقيقي إنت بتقفل باب شقتك وبتركّب كاميرا وبتحط فلوسك في خزنة بنك. في العالم الرقمي، نفس الفكرة بالظبط: الأمن السيبراني (<code class="inline">Cybersecurity</code>) هو المجهود المستمر لحماية الشبكات والبيانات من أي استخدام غير مصرّح به أو ضرر.</div>
+              <div class="tri-grid">
+                <div class="tri-card teal"><h4>Personal Level — شخصي</h4><p>حماية هويتك، بياناتك الخاصة، وأجهزتك الشخصية (موبايل، لابتوب).</p></div>
+                <div class="tri-card amber"><h4>Corporate Level — شركات</h4><p>حماية سمعة الشركة، بياناتها، وأسرارها، وثقة العملاء.</p></div>
+                <div class="tri-card rose"><h4>State Level — دولة</h4><p>حماية الأمن القومي وسلامة المواطنين والبنية التحتية للدولة.</p></div>
+              </div>
+              <div class="clean-list">
+                <h4>مخرجات التعلّم الأساسية (Learning Outcomes) + المسمّيات الوظيفية</h4>
+                <ul>
+                  <li><strong>LO1:</strong> فهم أساسيات الأمن السيبراني، قيمة البيانات الشخصية والمؤسسية، خصائص الهجمات، واتجاهات التهديدات.</li>
+                  <li><strong>LO2:</strong> حماية الأجهزة والخصوصية، وتقنيات حماية المؤسسات والمنهج السلوكي (<code class="inline">Behavior-based</code>).</li>
+                  <li><strong>LO3:</strong> الجوانب القانونية والأخلاقية، التعليم، والفرص الوظيفية.</li>
+                  <li><strong>أدوار وظيفية مذكورة في السلايد:</strong> Cybersecurity Guru • Cybersecurity Forensic Expert • Information Security Expert • Ethical Hacker.</li>
+                </ul>
+              </div>
+              <div class="table-card">
+                <div class="table-title">توزيع ساعات المنهج (Credit Hours)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>الوحدة</th><th>Total</th><th>Lec</th><th>Tut</th><th>Lab/WS</th><th>Practice</th></tr></thead>
+                  <tbody><tr><td>Introduction to Cyber Security</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody>
+                </table></div>
+              </div>
+            `
+          },
+          {
+            id: 'l1-cia',
+            num: '02',
+            title: 'مثلث CIA + الـ 9 مصطلحات الذهبية',
+            html: `
+              <div class="analogy-card"><strong>قصة خزنة البنك:</strong> تخيّل رصيدك جوه بنك. <strong>Confidentiality</strong> معناها محدش يشوف كام معاك غيرك (بالتشفير). <strong>Integrity</strong> معناها محدش يغيّر صفر واحد في رصيدك أو يزوّر فيه (بالـ Hashing). <strong>Availability</strong> معناها تروح تسحب فلوسك في أي وقت تلاقي البنك والـ ATM شغالين (بالـ Redundancy).</div>
+              <div class="tri-grid">
+                <div class="tri-card teal"><h4>Confidentiality</h4><p>حماية البيانات من الوصول أو الإفصاح غير المصرّح به.</p><span class="mech">Encryption</span></div>
+                <div class="tri-card amber"><h4>Integrity</h4><p>حماية البيانات من التعديل أو التدمير؛ ضمان دقتها أثناء النقل.</p><span class="mech">Hashing</span></div>
+                <div class="tri-card rose"><h4>Availability</h4><p>وصول موثوق وفي الوقت المناسب للمستخدمين المصرّح لهم.</p><span class="mech">Redundancy / Uptime</span></div>
+              </div>
+              <div class="table-card">
+                <div class="table-title">القاموس الأساسي (Core Security Vocabulary)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>المصطلح</th><th>الشرح العميق</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="inline">Policy</code></td><td>القواعد والأدوار والمسؤوليات وإرشادات نقل البيانات والدخول للأنظمة — هدفها تحقيق مثلث CIA.</td></tr>
+                    <tr><td><code class="inline">Vulnerability</code></td><td>ثغرة أو نقطة ضعف في نظام أو برنامج أو إعدادات ممكن المهاجم يستغلها.</td></tr>
+                    <tr><td><code class="inline">Exploit</code></td><td>الكود أو الأمر اللي بيستغل الثغرة عشان يدخل عن بُعد أو يرفع الصلاحيات أو يشغّل كود خبيث.</td></tr>
+                    <tr><td><code class="inline">Patch</code></td><td>تحديث أو تعديل بينزل لإصلاح برنامج أو قفل ثغرة أمنية.</td></tr>
+                    <tr><td><code class="inline">Asset</code></td><td>أي أصل ليه قيمة: بيانات، أجهزة، أو حتى الأشخاص نفسهم.</td></tr>
+                    <tr><td><code class="inline">Threat</code></td><td>فاعل أو خطر خبيث بيسعى يسيء استخدام أصل أو يسرق بيانات/كلمات سر أو يعطّل الحياة الرقمية.</td></tr>
+                    <tr><td><code class="inline">Breach</code></td><td>لما المهاجم ينجح فعلاً في الدخول غير المصرّح به لأنظمة أو بيانات محمية ويتسبب في ضرر أو خسارة.</td></tr>
+                    <tr><td><code class="inline">Malware</code></td><td>برمجية مصممة خصيصاً لتعطيل أو تدمير أو الدخول غير المصرّح به للكمبيوتر.</td></tr>
+                    <tr><td><code class="inline">Attacker</code></td><td>الخصم (Bad Guy) اللي بيحاول يسرق بيانات حساسة أو يخرّب أنظمة.</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="trap-card"><strong>فخ الامتحان المشهور:</strong> اوعى تخلط بين التلاتة دول: <code class="inline">Vulnerability</code> = الشق اللي في الباب (الثغرة نفسها) • <code class="inline">Exploit</code> = أداة الكسر اللي بتفتح الشق (الكود) • <code class="inline">Patch</code> = قفل جديد بيصلّح الباب (التحديث).</div>
+            `
+          },
+          {
+            id: 'l1-personal',
+            num: '03',
+            title: 'البيانات الشخصية (1.1) — هويتك بره وجوه النت',
+            html: `
+              <div class="prose-card">
+                <p><strong>Offline Identity vs. Online Identity:</strong> هويتك على أرض الواقع هي اللي الناس بتعرفك بيها في البيت والمدرسة والشغل. أما هويتك على النت (<code class="inline">Online Identity</code>) فهي صورتك في الفضاء الإلكتروني — والقاعدة الذهبية فيها: شارك أقل قدر ممكن من المعلومات، استخدم اسم مستعار (<code class="inline">alias</code>) مفيهوش بيانات شخصية، خليك محترم ومناسب، ومتجذبش انتباه غير مرغوب فيه.</p>
+                <p><strong>فين بياناتك عايشة؟</strong> عند الدكتور، شركة التأمين، كروت ولاء المحلات (اللي بتجمع مشترياتك عشان تعمل إعلانات موجهة)، صورك أونلاين، وأجهزتك الشخصية.</p>
+              </div>
+              <div class="table-card">
+                <div class="table-title">أنواع البيانات الشخصية (Types of Personal Data)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>الفئة</th><th>أمثلة من السلايد</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Medical Records</strong></td><td>السجلات الصحية الإلكترونية (<code class="inline">EHR</code>) والروشتات.</td></tr>
+                    <tr><td><strong>Education Records</strong></td><td>الدرجات، نتائج الامتحانات، الكورسات، الشهادات، الحضور، والتقارير التأديبية.</td></tr>
+                    <tr><td><strong>Employment &amp; Financial</strong></td><td>الدخل والمصاريف، الضرائب، مفردات المرتب، كشوفات البطاقات الائتمانية، التقييم الائتماني، حسابات البنك، وتاريخ الشغل والأداء.</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="duo-grid">
+                <div class="duo-card amber"><h4>سرقة مالية مباشرة</h4><p>المهاجم بيسرق بيانات دخولك البنكية أو يستخدم حيل إبداعية عشان تحوّله فلوس.</p></div>
+                <div class="duo-card rose"><h4>انتحال الهوية (Identity Theft)</h4><p>سرقة بياناتك لأرباح طويلة المدى: فوائد طبية، إقرارات ضريبية مزورة، فتح كروت ائتمان، وأخد قروض باسمك.</p></div>
+              </div>
+            `
+          },
+          {
+            id: 'l1-org',
+            num: '04',
+            title: 'بيانات المؤسسات، IoT، وأشهر 3 اختراقات (1.2)',
+            html: `
+              <div class="tri-grid">
+                <div class="tri-card teal"><h4>Personnel Data</h4><p>ملفات التوظيف، المرتبات (Payroll)، عروض العمل، وعقود الموظفين.</p></div>
+                <div class="tri-card amber"><h4>Intellectual Property</h4><p>الحقوق الفكرية: براءات الاختراع، العلامات التجارية، خطط المنتجات، والأسرار التجارية.</p></div>
+                <div class="tri-card rose"><h4>Financial Data</h4><p>قوائم الدخل، الميزانيات العمومية، وقوائم التدفق النقدي.</p></div>
+              </div>
+              <div class="prose-card">
+                <p><strong>IoT &amp; Big Data:</strong> إنترنت الأشياء (<code class="inline">IoT</code>) هو شبكة ضخمة من الأشياء المادية (زي الحساسات والكاميرات) متصلة بالنت، وبتولّد كميات هائلة من البيانات بنسميها <strong>Big Data</strong>.</p>
+                <p><strong>آثار الاختراق (Impact of a Breach):</strong> مستحيل تمنع كل الهجمات 100%. لما يحصل اختراق، النتايج بتكون: تدمير السمعة (<code class="inline">Ruined Reputation</code>)، التخريب (<code class="inline">Vandalism</code>)، السرقة (<code class="inline">Theft</code>)، خسارة الإيرادات (<code class="inline">Revenue Lost</code>)، وتدمير الملكية الفكرية (<code class="inline">Damaged IP</code>).</p>
+              </div>
+              <div class="table-card">
+                <div class="table-title">دراسات الحالة: أشهر 3 اختراقات في المحاضرة الأولى</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>المؤسسة</th><th>إيه اللي حصل بالظبط؟</th><th>الدرس المستفاد / الخطر</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>LastPass</strong></td><td>اختراق مدير كلمات السر وسرقة الإيميلات، تذكيرات الباسورد، و<code class="inline">authentication hashes</code>.</td><td>استخدم MFA وتأكيد الإيميل على الأجهزة الجديدة، وباسورد رئيسي معقد، واحذر التصيّد.</td></tr>
+                    <tr><td><strong>Vtech</strong></td><td>اختراق شركة ألعاب الأطفال الذكية وتسريب أسماء، إيميلات، باسوردات، صور، وسجلات شات.</td><td>خطر عمل حسابات وهمية أو احتيال ائتماني ببيانات الأطفال وحسابات الأهل.</td></tr>
+                    <tr><td><strong>Equifax</strong></td><td>اختراق وكالة تقارير ائتمان عن طريق ثغرة في تطبيق ويب (<code class="inline">web app vulnerability</code>).</td><td>لما عملوا موقع مخصص بدومين جديد، سهلوا على المهاجمين عمل مواقع تصيّد شبيهة.</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+            `
+          },
+          {
+            id: 'l1-attackers',
+            num: '05',
+            title: 'المهاجمين، التهديد الداخلي والخارجي، و Stuxnet (1.3–1.4)',
+            html: `
+              <div class="table-card">
+                <div class="table-title">الـ 5 أنواع من المهاجمين (Types of Attackers)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>النوع</th><th>الوصف والفرق الجوهري</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Amateurs</strong></td><td>بيسموهم <code class="inline">script kiddies</code>؛ بيستخدموا أدوات جاهزة من النت بخبرة قليلة جداً.</td></tr>
+                    <tr><td><strong>White Hats</strong></td><td>بيختبروا الأنظمة <strong>بإذن رسمي</strong> لاكتشاف الثغرات وتأمينها.</td></tr>
+                    <tr><td><strong>Gray Hats</strong></td><td>بيدخلوا <strong>من غير إذن</strong>، لكن غالباً نيتهم مش مؤذية (ممكن يبلغوا عن الثغرة أو يطلبوا مقابل).</td></tr>
+                    <tr><td><strong>Black Hats</strong></td><td>اختراق غير قانوني لتحقيق مكسب شخصي أو مالي أو سياسي.</td></tr>
+                    <tr><td><strong>Organized Hackers</strong></td><td>عصابات منظمة: مجرمي إنترنت، <code class="inline">hacktivists</code>، إرهابيين، ومجموعات مدعومة من دول (<code class="inline">state-sponsored</code>).</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="duo-grid">
+                <div class="duo-card amber"><h4>Internal Threats — تهديد داخلي</h4><p>موظف أو شريك متعاقد معاه صلاحية دخول مباشرة: يسيء التعامل مع البيانات، يهدد السيرفرات الداخلية، يركّب فلاشة USB مصابة، أو يدخل Malware بالغلط عن طريق إيميل أو موقع.</p></div>
+                <div class="duo-card rose"><h4>External Threats — تهديد خارجي</h4><p>مهاجمين من بره الشركة بيستغلوا ثغرات تقنية أو بيستخدموا الهندسة الاجتماعية عشان يدخلوا.</p></div>
+              </div>
+              <div class="prose-card">
+                <p><strong>الحرب السيبرانية (Cyberwarfare) و Stuxnet:</strong> صراع بيحصل جوه الفضاء الإلكتروني. أشهر مثال في التاريخ هو <strong>Stuxnet</strong>: برمجية خبيثة مقسّمة لوحدات (<code class="inline">modular malware</code>) استخدمت شهادات رقمية مسروقة عشان تضرب محطة التخصيب النووي في إيران.</p>
+                <p><strong>أهداف الحرب السيبرانية الـ 4:</strong> (1) كسب أفضلية على الخصوم والدول، (2) تخريب البنية التحتية الحيوية، (3) ابتزاز موظفي الحكومة، (4) هزّ ثقة المواطنين في حكومتهم من غير غزو عسكري.</p>
+              </div>
+              <div class="doctor-card">
+                <div class="doctor-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <div>
+                  <div class="doctor-q">لو الدكتور قالك: إيه الفرق بين White و Gray و Black Hat وإيه هو Stuxnet؟</div>
+                  <div class="doctor-a">«الـ White معاه إذن رسمي، الـ Gray من غير إذن لكن غالباً مش مؤذي، الـ Black غير قانوني لمكاسب مالية أو سياسية. أما Stuxnet فبرمجية حرب سيبرانية استخدمت شهادات رقمية مسروقة لضرب محطة إيران النووية.»</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: 'L2',
+        pages: 93,
+        enTitle: 'Attacks, Concepts, & Techniques',
+        arTitle: 'الهجمات، البرمجيات الخبيثة والثغرات',
+        subtitle: 'تغطية عميقة لكل الـ 93 صفحة: كويز الهوية الرقمية، الـ 5 فئات ثغرات، الـ 10 أنواع Malware وأعراضهم، الهندسة الاجتماعية، DoS/DDoS/Botnet، On-Path، كسر الباسورد، APT، ثغرات الهاردوير (Rowhammer/Meltdown/Spectre)، والهجمات المدمجة.',
+        sections: [
+          {
+            id: 'l2-identity',
+            num: '01',
+            title: 'اختبار الهوية الرقمية (@Apollo) وقواعد الـ Username',
+            html: `
+              <div class="prose-card">
+                <p>في سيناريو اختيار اسم مستخدم لشركة <code class="inline">@Apollo</code> للتعلّم الإلكتروني، الاختيارات كانت: <code class="inline">j.doe12</code>، <code class="inline">jdoe1990</code>، <code class="inline">jdoe</code>، <code class="inline">jdoe.IT</code>، <code class="inline">jane.doe</code>.</p>
+                <p><strong>الإجابات الصح في السلايد:</strong> <code class="inline">j.doe12</code> و <code class="inline">jdoe</code>! (لإن الباقيين بيكشفوا سنة الميلاد أو القسم IT أو الاسم الكامل).</p>
+              </div>
+              <div class="clean-list">
+                <h4>الـ 6 قواعد الذهبية لاسم المستخدم (Username Best Practices)</h4>
+                <ul>
+                  <li>متحطش اسمك الكامل ولا عنوانك ولا رقم تليفونك.</li>
+                  <li>متستخدمش نفس اسم الإيميل بتاعك كـ username.</li>
+                  <li>متكررش نفس تركيبة الـ username والباسورد (خصوصاً للحسابات المالية).</li>
+                  <li>ابعد عن الأسماء الغريبة جداً اللي بتكررها في كل موقع (بتسهّل تتبّعك).</li>
+                  <li>متحطش تلميحات للباسورد أو اسم قسمك زي <code class="inline">IT</code>.</li>
+                  <li>خلّي أسلوب الـ username مناسب لنوع الحساب (رسمي للشغل، عادي للترفيه).</li>
+                </ul>
+              </div>
+            `
+          },
+          {
+            id: 'l2-vulns',
+            num: '02',
+            title: 'ثغرات السوفتوير والهاردوير + الـ 5 فئات للثغرات',
+            html: `
+              <div class="duo-grid">
+                <div class="duo-card amber"><h4>Software Vulnerabilities</h4><p>أخطاء في كود نظام التشغيل أو التطبيقات. مثال شهير: <strong>SYNful Knock (2015)</strong> استهدف نظام Cisco IOS في راوترات 1841/2811/3825 بنسخة IOS معدّلة. الحل: فحص سلامة الـ IOS وتقييد الوصول المادي.</p></div>
+                <div class="duo-card rose"><h4>Hardware Vulnerabilities</h4><p>عيوب في التصميم الفيزيائي للهاردوير: <strong>Rowhammer</strong> (الضغط المتكرر على مكثفات الـ RAM)، و<strong>Meltdown</strong> (قراءة ذاكرة النظام كلها)، و<strong>Spectre</strong> (قراءة بيانات تطبيقات تانية). Google اكتشفتهم كـ <code class="inline">side-channel attacks</code> في أغلب المعالجات من سنة 1995.</p></div>
+              </div>
+              <div class="table-card">
+                <div class="table-title">الـ 5 فئات للثغرات الأمنية (5 Vulnerability Categories)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>الفئة</th><th>الشرح العميق والمثال</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>1. Buffer Overflow</strong></td><td>تجاوز سعة المخزن المؤقت: كتابة بيانات أكتر من مساحة الـ buffer فتعمل crash أو تكشف بيانات أو تصعّد صلاحيات.</td></tr>
+                    <tr><td><strong>2. Non-validated Input</strong></td><td>إدخال مش متفحّص (زي أبعاد صورة غلط أو إيميل مكتوب غلط) يجبر البرنامج يشتغل بطريقة غير مقصودة.</td></tr>
+                    <tr><td><strong>3. Race Conditions</strong></td><td>النتيجة بتعتمد على ترتيب وتوقيت أحداث معينة، فلما التوقيت يتلخبط تحصل ثغرة.</td></tr>
+                    <tr><td><strong>4. Weak Security Practices</strong></td><td>المبرمجين ميخترعوش تشفير بنفسهم ولا يبعتوا باسوردات كنص عادي — لازم يستخدموا مكتبات موثوقة ومختبرة.</td></tr>
+                    <tr><td><strong>5. Access-Control Problems</strong></td><td>تحكم ضعيف في مين يقدر يوصل لإيه (زي موظف قديم ساب الشغل ولسه بيدخل على قاعدة البيانات).</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="prose-card"><p><strong>تحديثات البرامج (Software Updates):</strong> الباتشات بتنزل من الشركات المصنّعة (Microsoft, Apple)، الباحثين الأمنيين، فرق اختبار الاختراق، ومبادرات زي <strong>Google's Project Zero</strong>.</p></div>
+              <details class="quiz-inline"><summary>Test Yourself: Network password emailed in plain text → أي فئة؟</summary><div class="ans">A. Weakness in security practice</div></details>
+              <details class="quiz-inline"><summary>Test Yourself: Former employees still access customer database → أي فئة؟</summary><div class="ans">B. Access control problem</div></details>
+              <details class="quiz-inline"><summary>Test Yourself: New users log in with wrongly formatted email → أي فئة؟</summary><div class="ans">C. Non-validated input</div></details>
+            `
+          },
+          {
+            id: 'l2-malware',
+            num: '03',
+            title: 'الـ 10 أنواع برمجيات خبيثة (Malware) وأعراض الإصابة (2.1)',
+            html: `
+              <div class="analogy-card"><strong>أشهر تفرقة في الامتحان:</strong> <strong>Virus</strong> زي دور أنفلونزا (لازم تدوس على الملف وتتدخل عشان يشتغل) • <strong>Worm</strong> زي نار بتجري وتنسخ نفسها لوحدها من جهاز لجهاز • <strong>Trojan Horse</strong> زي هدية حلوة جواها عدو مستخبي — <strong>ومبينسخش نفسه!</strong></div>
+              <div class="table-card">
+                <div class="table-title">الـ 10 أنواع Malware بالكامل</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>النوع</th><th>الخصائص التفصيلية من الماتريال</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Spyware</strong></td><td>يتجسس على نشاطك، يسجّل ضغطات الكيبورد (<code class="inline">keystrokes</code>)، ويغيّر إعدادات الأمان؛ غالباً بيجي مدمج مع برامج عادية أو Trojans.</td></tr>
+                    <tr><td><strong>Adware</strong></td><td>بيعرض إعلانات وpop-ups تلقائياً، وكتير جداً بيجي معاه Spyware.</td></tr>
+                    <tr><td><strong>Backdoor</strong></td><td>بيتخطى التحقق العادي (<code class="inline">authentication</code>) ويدي وصول وتنفيذ أوامر عن بُعد في الخلفية.</td></tr>
+                    <tr><td><strong>Ransomware</strong></td><td>بيشفّر النظام أو البيانات ويطلب فدية لفكها؛ بينتشر عن طريق مرفقات التصيّد أو الثغرات.</td></tr>
+                    <tr><td><strong>Scareware</strong></td><td>تخويف المستخدم بتحذيرات نظام وهمية عشان ينزّل ويشغّل malware بنفسه.</td></tr>
+                    <tr><td><strong>Rootkit</strong></td><td>بيعدّل نظام التشغيل لعمل backdoor، بيرفع الصلاحيات، وبيستخبى من الفحص ← <strong>الحل غالباً مسح كامل وإعادة تثبيت</strong>.</td></tr>
+                    <tr><td><strong>Virus</strong></td><td>يلتصق بملفات تنفيذية (<code class="inline">.exe</code>)، محتاج تفعيل المستخدم، ممكن يشتغل بتاريخ معين ويتطور؛ ينتشر عبر USB وأقراص ومشاركات شبكة وإيميل.</td></tr>
+                    <tr><td><strong>Trojan Horse</strong></td><td>يُخفي نيته (جوه صور، صوتيات، ألعاب)، يستغل صلاحيات المستخدم، <strong>ولا ينسخ نفسه ذاتياً</strong>.</td></tr>
+                    <tr><td><strong>Worms</strong></td><td>تنسخ نفسها وتشتغل لوحدها (من غير برنامج مضيف). مثال: <strong>Code Red (2001)</strong> أصاب أكثر من 300,000 سيرفر في 19 ساعة.</td></tr>
+                    <tr><td><strong>Bot / Botnet</strong></td><td>اختصار robot؛ بتنفّذ أوامر تلقائية وبتكوّن شبكة <strong>botnets</strong> منتظرة أوامر المهاجم.</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="clean-list">
+                <h4>الـ 9 أعراض لإصابة الجهاز بالـ Malware (2.1.2)</h4>
+                <ul>
+                  <li>استهلاك عالي للـ CPU وبطء واضح في الجهاز • تجميد (freezing) أو تعطل متكرر • بطء تصفح النت.</li>
+                  <li>مشاكل شبكة ملهاش تفسير • تعديل أو حذف ملفات • ظهور ملفات أو برامج أو أيقونات غير معروفة.</li>
+                  <li>عمليات شغالة (running processes) مجهولة • برامج بتقفل أو تغيّر إعداداتها لوحدها • إيميلات بتتبعت من غير علمك.</li>
+                </ul>
+              </div>
+            `
+          },
+          {
+            id: 'l2-infiltration',
+            num: '04',
+            title: 'طرق التسلل، DoS/DDoS، On-Path، وهجمات الباسورد (2.2)',
+            html: `
+              <div class="tri-grid">
+                <div class="tri-card amber"><h4>Pretexting — الاحتيال</h4><p>يتصل بيك ويكدب (مثلاً يقولك أنا من الدعم الفني وعايز أتأكد من هويتك).</p></div>
+                <div class="tri-card rose"><h4>Tailgating</h4><p>يمشي ورا شخص مصرّح له عشان يدخل مكان مؤمّن من غير كارت دخول.</p></div>
+                <div class="tri-card teal"><h4>Quid pro quo</h4><p>«حاجة مقابل حاجة» — يعرض عليك خدمة أو هدية مقابل معلومة أو دخول.</p></div>
+              </div>
+              <div class="prose-card">
+                <p><strong>DoS و DDoS و Botnet:</strong> هجوم <code class="inline">DoS</code> بيعطّل توافر الخدمة بطريقتين: إغراق بكمية ترافيك ضخمة، أو إرسال حزم مصمّمة غلط (<code class="inline">maliciously formatted packets</code>). أما <code class="inline">DDoS</code> فبيكون منظّم من مصادر كتير عبر <strong>zombies</strong> بيتحكم فيها <strong>handler systems</strong> وسيرفر <strong>C&amp;C</strong> (ودي نفس فكرة الـ Botnet اللي بتتأجر كمان لهجمات أخرى، وبتتصدّ لها Cisco بـ Firewall botnet filter مع سحابة <strong>Cisco SIO</strong>).</p>
+                <p><strong>On-Path Attacks:</strong> اعتراض وتعديل الاتصال بين جهازين: <code class="inline">MitM</code> (Man-In-The-Middle لسرقة معلومات حساسة أو مالية) و<code class="inline">MitMo</code> (Man-In-The-Mobile زي برمجية <strong>ZeuS</strong> اللي بتسرق كود الـ SMS للتحقق بخطوتين).</p>
+                <p><strong>SEO Poisoning:</strong> التلاعب بمحركات البحث عشان المواقع الخبيثة تطلع في أول النتائج وتوقع الضحايا.</p>
+                <p><strong>APT (Advanced Persistent Threats):</strong> هجمات طويلة المدى، خفية، متعددة المراحل، ومموّلة كويس بتستهدف مؤسسات أو دول ببرمجيات مخصصة.</p>
+                <p><strong>كسر الواي فاي + موقف الكانتين:</strong> لو زميلك طلب منك باسورد الواي فاي الخاص في الكانتين ← الإجابة الصح: <strong>اسأل مديرك الأول</strong> (<code class="inline">Check with your manager first</code>).</p>
+              </div>
+              <div class="table-card">
+                <div class="table-title">الـ 5 أنواع لهجمات كلمات السر (Password Attacks)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>الهجوم</th><th>بيشتغل إزاي؟</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Password Spraying</strong></td><td>تجربة باسوردات قليلة وشائعة (زي <code class="inline">Password123</code>) على حسابات كتيرة عشان الحساب ميتقفلش.</td></tr>
+                    <tr><td><strong>Dictionary Attacks</strong></td><td>تجربة كلمات من قايمة قاموس جاهزة.</td></tr>
+                    <tr><td><strong>Brute-Force</strong></td><td>القوة الغاشمة: تجربة كل التركيبات الممكنة من الحروف والأرقام.</td></tr>
+                    <tr><td><strong>Rainbow Attacks</strong></td><td>استخدام جداول Hashes محسوبة مسبقاً (<code class="inline">rainbow table</code>).</td></tr>
+                    <tr><td><strong>Traffic Interception</strong></td><td>التنصت واعتراض الباسوردات وهي مبعوتة كنص عادي (<code class="inline">plain text</code>).</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="clean-list">
+                <h4>أدوات الكسر + خطوات استغلال الثغرة الـ 4</h4>
+                <ul>
+                  <li><strong>أقوى → أضعف وقت كسر الباسورد:</strong> <code class="inline">Password</code> &lt; <code class="inline">3trawberry</code> &lt; <code class="inline">K4km9n2R</code> &lt; <code class="inline">H$1gh#7iD@3</code> (جرّبها في المختبر!).</li>
+                  <li><strong>أدوات الكسر المذكورة:</strong> <code class="inline">Ophcrack</code> • <code class="inline">L0phtCrack</code> • <code class="inline">THC Hydra</code> • <code class="inline">RainbowCrack</code> • <code class="inline">Medusa</code>.</li>
+                  <li><strong>خطوات Exploitation الـ 4:</strong> (1) جمع معلومات (<code class="inline">whois</code>, <code class="inline">nmap</code>, social engineering) ← (2) تحديد نظام التشغيل والخدمات ← (3) البحث عن ثغرات معروفة ← (4) استخدام أو كتابة exploit.</li>
+                </ul>
+              </div>
+              <details class="quiz-inline"><summary>Test Yourself: Stranger asks you to hold a secure door open → إيه؟</summary><div class="ans">C. Social engineering (Tailgating)</div></details>
+              <details class="quiz-inline"><summary>Test Yourself: Browser error "Your connection was interrupted..." → إيه؟</summary><div class="ans">A. DoS</div></details>
+              <details class="quiz-inline"><summary>Test Yourself: Top Google result redirects to fake antivirus ad → إيه؟</summary><div class="ans">B. SEO poisoning</div></details>
+            `
+          },
+          {
+            id: 'l2-landscape',
+            num: '05',
+            title: 'العملات المشفرة والهجمات المدمجة (Blended Attacks) (2.4)',
+            html: `
+              <div class="prose-card">
+                <p><strong>Cryptocurrency (العملات المشفرة):</strong> فلوس رقمية محمية بتشفير قوي: (1) المعاملات بتحصل عبر محافظ رقمية وبتتسجّل على دفتر لا مركزي (<strong>blockchain</strong>)، (2) كل حوالي 10 دقايق بتتحوّل لألغاز وتتحقق بالتعدين (<strong>mining</strong>)، (3) الدفتر المحدّث بيتنسخ وينتشر للعالم كله.</p>
+                <p><strong>Blended Attack (الهجوم المدمج):</strong> دمج كذا أسلوب هجوم مع بعض في نفس الوقت (مثلاً worm + trojan + spyware + keylogger + spam + phishing، أو DDoS مع تصيّد يحوّل عملاء بنك لموقع مزوّر). أمثلة تاريخية: <code class="inline">Nimda</code> • <code class="inline">CodeRed</code> • <code class="inline">BugBear</code> • <code class="inline">Klez</code> • <code class="inline">Slammer</code> • <code class="inline">Conficker</code> • <code class="inline">ZeuS/LICAT</code>.</p>
+              </div>
+              <div class="source-note"><strong>ملاحظة من الماتريال:</strong> في سلايد ص 80 تحت عنوان <em>Cryptojacking</em> اتكررت نقاط <em>Cryptocurrency</em> بالغلط في الملف الأصلي بدلاً من تعريف الـ Cryptojacking.</div>
+              <div class="doctor-card">
+                <div class="doctor-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <div>
+                  <div class="doctor-q">لو الدكتور قالك: إيه الفرق بين Password Spraying و Brute-Force و Virus و Worm؟</div>
+                  <div class="doctor-a">«الـ Spraying بيجرب باسوردات قليلة شائعة على حسابات كتير لتفادي القفل، والـ Brute-Force بيجرب كل التركيبات. والـ Virus محتاج تفعيل المستخدم، إنما الـ Worm بتنسخ نفسها وتنتشر لوحدها.»</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: 'L3',
+        pages: 78,
+        enTitle: 'Protecting Your Data & Privacy',
+        arTitle: 'حماية أجهزتك وبياناتك وخصوصيتك',
+        subtitle: 'كل الـ 78 صفحة بعمق: حماية الأجهزة وIoT، الواي فاي المنزلي وKRACKs، البلوتوث، نصائح الباسورد وNIST 800-63-3، التشفير (EFS)، الباك أب، المسح النهائي، الـ ToS، 2FA، OAuth، والتصفح الخفي.',
+        sections: [
+          {
+            id: 'l3-devices',
+            num: '01',
+            title: 'حماية الأجهزة، الـ IoT، الواي فاي المنزلي، والبلوتوث (3.1)',
+            html: `
+              <div class="clean-list">
+                <h4>الـ 4 خطوات الأساسية لحماية أي جهاز (3.1.2)</h4>
+                <ol>
+                  <li><strong>شغّل الفايروول (Firewall):</strong> سواء برنامج (زي Windows Security) أو هاردوير.</li>
+                  <li><strong>ثبّت Antivirus و Antispyware:</strong> من مواقع موثوقة، واعمل فحص دوري وحدّث التوقيعات.</li>
+                  <li><strong>ظبّط إعدادات النظام والمتصفح:</strong> حدّث Windows/macOS والمتصفح باستمرار وخلّي أمان المتصفح متوسط أو أعلى.</li>
+                  <li><strong>فعّل الحماية بكلمة سر وشفّر البيانات الحساسة:</strong> خزّن على الموبايل اللي محتاجه بس، وراقب صلاحيات الكلاود (iCloud / Google Drive).</li>
+                </ol>
+              </div>
+              <div class="prose-card">
+                <p><strong>أجهزة IoT:</strong> غالباً بتفضل على برنامجها القديم من غير تحديثات ومحتاجة نت طول الوقت ← الحل: حطها على شبكة معزولة (<strong>Isolated Network</strong>). وأداة البحث الشهيرة للأجهزة المكشوفة هي <code class="inline">Shodan</code>.</p>
+                <p><strong>أمان الواي فاي المنزلي (3.1.3):</strong> غيّر اسم الشبكة (<code class="inline">SSID</code>) والباسورد الافتراضي، وفعّل تشفير <strong>WPA2</strong>. لكن خد بالك: <strong>إخفاء الـ SSID لوحده مش كفاية!</strong></p>
+                <p><strong>ثغرة KRACKs (2017):</strong> هجوم إعادة تثبيت المفتاح (<em>Key Reinstallation Attacks</em>) ضرب WPA2. الحل: تحديث الأجهزة، استخدام كابل إنترنت، أو الاتصال عبر <strong>VPN</strong> موثوق.</p>
+                <p><strong>الواي فاي العام والبلوتوث (3.1.4):</strong> في الواي فاي العام متبعتش بيانات شخصية، اقفل مشاركة الملفات، واستخدم VPN. أما البلوتوث فمخاطره: التنصت (<code class="inline">eavesdropping</code>)، الدخول عن بُعد، نقل malware، واستنزاف البطارية — فاقفله طول ما مش محتاجه.</p>
+              </div>
+            `
+          },
+          {
+            id: 'l3-passwords',
+            num: '02',
+            title: 'كلمات السر القوية، Passphrase، ومعايير NIST 800-63-3',
+            html: `
+              <div class="duo-grid">
+                <div class="duo-card teal"><h4>الـ 5 نصائح للباسورد القوي (3.1.6)</h4><p>1) ابعد عن كلمات القاموس والأسماء. 2) ابعد عن الأخطاء الإملائية الشائعة. 3) استخدم رموز <code class="inline">!@#$%^&amp;*()</code>. 4) متحطش اسم جهازك أو حسابك. 5) خلّيها أطول من 10 حروف.</p></div>
+                <div class="duo-card amber"><h4>Passphrase (عبارة مرور)</h4><p>جملة ليها معنى بالنسبة لك + رموز وأرقام، زي: <code class="inline">Acat th@tlov3sd0gs.</code> — أطول = أحسن، وابعد عن الاقتباسات والأغاني المشهورة.</p></div>
+              </div>
+              <div class="clean-list">
+                <h4>الـ 8 معايير الرسمية لـ NIST 800-63-3 (3.1.8)</h4>
+                <ul>
+                  <li>الطول بين <strong>8 و 64 حرف</strong>.</li>
+                  <li>منع كلمات السر الشائعة أو السهلة التخمين (زي <code class="inline">password</code> و <code class="inline">abc123</code>).</li>
+                  <li>مفيش قواعد تركيب تعسفية (زي إجبار المستخدم يحط رموز معينة بالقوة).</li>
+                  <li>السماح بعرض الباسورد أثناء الكتابة.</li>
+                  <li>السماح بكل الحروف القابلة للطباعة والمسافات.</li>
+                  <li><strong>مفيش تلميحات</strong> (no password hints).</li>
+                  <li><strong>مفيش انتهاء صلاحية إجباري دوري</strong> (no forced periodic expiration).</li>
+                  <li><strong>مفيش أسئلة سرية</strong> (no knowledge-based authentication).</li>
+                </ul>
+              </div>
+              <div class="table-card">
+                <div class="table-title">أمثلة تمرين تصنيف الباسوردات (3.1.9 — للنقاش)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>أمثلة السلايد</th><th>ملاحظة تقييمية</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="inline">April012000</code> • <code class="inline">Iloveyou</code> • <code class="inline">1q2w3e4r</code> • <code class="inline">Password123</code></td><td>تواريخ أو كلمات شائعة أو تسلسل كيبورد ← أنماط ضعيفة سهل تخمينها.</td></tr>
+                    <tr><td><code class="inline">J0n@than#81</code> • <code class="inline">!Lik 3MySch001</code> • <code class="inline">Am@z0nPa55</code></td><td>فيها رموز ومسافات أو أرقام، لكن لسه مبنية على أسماء أو كلمات مألوفة (الاعتماد على passphrase أطول وعشوائي أأمن).</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+            `
+          },
+          {
+            id: 'l3-data',
+            num: '03',
+            title: 'التشفير (EFS)، الباك أب، والمسح النهائي للبيانات (3.2)',
+            html: `
+              <div class="analogy-card"><strong>ليه Recycle Bin مش مسح نهائي؟</strong> زي واحد شطب اسم الفصل من فهرس الكتاب وساب الصفحات جوه! نظام التشغيل بيشيل «المرجع» بس لكن البيانات لسه موجودة. المسح النهائي (<code class="inline">SDelete / Shred</code>) بيشخبط فوق البلوكات بـ 1 و0 كذا مرة.</div>
+              <div class="prose-card">
+                <p><strong>التشفير (Encryption):</strong> تحويل البيانات لصيغة غير مفهومة ومحتاجة مفتاح سري لفكها. <strong>قيوده:</strong> مش بيمنع الاعتراض (interception)، والمجرمين ممكن يشفّروا بيانات الضحية لطلب فدية.</p>
+                <p><strong>خطوات التشفير في Windows EFS:</strong> اختار الملفات ← كليك يمين <code class="inline">Properties</code> ← <code class="inline">Advanced</code> ← علّم على <code class="inline">Encrypt contents to secure data</code> ← هتلاقي اسم الملف المشفّر ظهر باللون <strong>الأخضر (green)</strong>.</p>
+              </div>
+              <div class="duo-grid">
+                <div class="duo-card teal"><h4>أدوات المسح النهائي (3.2.5)</h4><p>• <strong>Windows:</strong> <code class="inline">SDelete</code><br>• <strong>Linux:</strong> <code class="inline">Shred</code><br>• <strong>Mac OS X:</strong> <code class="inline">Secure Empty Trash</code><br>• <strong>ضمان 100%:</strong> التدمير الفيزيائي للهارد + مسح نسخ الكلاود.</p></div>
+                <div class="duo-card amber"><h4>أماكن النسخ الاحتياطي (3.2.3)</h4><p>• <strong>Home Network:</strong> تحكم كامل.<br>• <strong>Secondary / NAS:</strong> هارد خارجي؛ إنت مسؤول عن الصيانة.<br>• <strong>Cloud (AWS):</strong> قابل للتوسع وآمن من الحريق والسرقة.</p></div>
+              </div>
+            `
+          },
+          {
+            id: 'l3-privacy',
+            num: '04',
+            title: 'شروط الخدمة (ToS)، 2FA، OAuth، والتصفح الخفي (3.3–3.4)',
+            html: `
+              <div class="prose-card">
+                <p><strong>Terms of Service (مختبر صور @Apollo):</strong> شروط الخدمة مش نصيحة عابرة — هي <strong>عقد ملزم قانونياً</strong> (<code class="inline">legally binding contract</code>)! راجع دايماً 3 أقسام: <strong>Security Policy</strong>، و<strong>Privacy Settings</strong> (الإعدادات الافتراضية غالباً مفتوحة)، و<strong>Data Use Policy</strong> (بتدي الشركة رخصة غير حصرية ومجانية وعالمية لاستخدام المحتوى رغم إنك لسه المالك).</p>
+                <p><strong>2FA (التحقق بخطوتين):</strong> مدعوم في Google, Facebook, LinkedIn, Apple, Microsoft. أنواع العامل التاني: (1) <strong>شيء مادي معاك</strong> (كارت، موبايل، RFID fob)، (2) <strong>بيومتريك</strong> (بصمة، وجه، صوت)، (3) <strong>كود لمرة واحدة</strong> عبر SMS أو إيميل.</p>
+                <p><strong>OAuth (Open Authorization):</strong> معيار مفتوح بيسمحلك تسجّل دخول لتطبيق طرف تالت من غير ما تكشفله كلمة السر بتاعتك (زي الدخول لبوابة Cisco عبر Google أو LinkedIn أو Git).</p>
+              </div>
+              <div class="table-card">
+                <div class="table-title">أسماء وضع التصفح الخفي في المتصفحات (3.4.5)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>المتصفح</th><th>الاسم</th></tr></thead>
+                  <tbody>
+                    <tr><td>Internet Explorer</td><td><code class="inline">InPrivate</code></td></tr>
+                    <tr><td>Chrome</td><td><code class="inline">Incognito</code></td></tr>
+                    <tr><td>Firefox</td><td><code class="inline">Private tab / private window</code></td></tr>
+                    <tr><td>Safari</td><td><code class="inline">Private browsing</code></td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="trap-card"><strong>تحذير التصفح الخفي:</strong> بيمسح الكوكيز والملفات المؤقتة والسجل لما تقفل المتصفح، لكن <strong>بصمة المتصفح (browser fingerprinting) والراوتر لسه يقدروا يتتبّعوك!</strong></div>
+              <div class="source-note"><strong>ملاحظة من الماتريال:</strong> صفحة 73 عنوانها <em>Can you recognize risky online behavior?</em> لكن نصها بيكرر سؤال الباسورد المبعوت كنص عادي من المحاضرة التانية.</div>
+              <div class="doctor-card">
+                <div class="doctor-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <div>
+                  <div class="doctor-q">لو الدكتور قالك: إيه فايدة OAuth؟ وهل Incognito بيخفيك تماماً؟</div>
+                  <div class="doctor-a">«OAuth بيخليني أدخل على تطبيقات تالتة من غير ما أكشف كلمة السر. أما Incognito فبيمسح الكوكيز والـ history بعد الإغلاق بس، لكن الـ browser fingerprinting والراوتر لسه يقدروا يراقبوا نشاطك.»</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: 'L4',
+        pages: 103,
+        enTitle: 'Protecting the Organization',
+        arTitle: 'حماية المؤسسات والأجهزة والشبكات',
+        subtitle: 'أكبر محاضرة (103 صفحة) مفرّدة بعمق: الأجهزة الستة ومنتجات Cisco، الـ 8 Firewalls، فحص البورتات، IDS vs IPS، Zero-Day وAMP، الـ 13 ممارسة NIST/SANS، NetFlow وHoneypots، خطوات Pentest، إدارة المخاطر، CSIRT، Playbook، SIEM، DLP، وISE.',
+        sections: [
+          {
+            id: 'l4-appliances',
+            num: '01',
+            title: 'أجهزة الحماية الـ 6، منتجات Cisco، والـ 8 أنواع Firewalls (4.1)',
+            html: `
+              <div class="prose-card"><p>مفيش جهاز أمني واحد بيحل كل مشاكل المؤسسة. عشان كده بنعتمد على 6 فئات أجهزة متكاملة:</p></div>
+              <div class="table-card">
+                <div class="table-title">فئات أجهزة الأمن + مطابقة منتجات Cisco (@SomeCompany)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>الفئة</th><th>الدور</th><th>منتج Cisco</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>1. Routers</strong></td><td>ربط أجزاء الشبكة وفلترة أساسية</td><td><code class="inline">Cisco ISR 4000</code></td></tr>
+                    <tr><td><strong>2. Firewalls</strong></td><td>فحص أعمق للحزم وتطبيق سياسات أمنية</td><td><code class="inline">Firepower 4100 Series</code></td></tr>
+                    <tr><td><strong>3. IPS</strong></td><td>مطابقة الترافيك بالتوقيعات ومنع الهجمات</td><td><code class="inline">Firepower 4100 / Sourcefire</code></td></tr>
+                    <tr><td><strong>4. VPN</strong></td><td>أنفاق مشفّرة للموظفين عن بُعد والفروع</td><td><code class="inline">Cisco AnyConnect</code></td></tr>
+                    <tr><td><strong>5. Antimalware</strong></td><td>كشف بالتوقيعات أو التحليل السلوكي</td><td><code class="inline">Cisco AMP</code></td></tr>
+                    <tr><td><strong>6. Other Devices</strong></td><td>أجهزة حماية ويب/إيميل، فك تشفير، تحكم وصول، وإدارة</td><td>ISE / Email &amp; Web Security</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="table-card">
+                <div class="table-title">الـ 8 أنواع Firewalls (4.1.3)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>النوع</th><th>بيفلتر بناءً على إيه؟</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>1. Network Layer</strong></td><td>عناوين IP للمرسل والمستقبل.</td></tr>
+                    <tr><td><strong>2. Transport Layer</strong></td><td>أرقام البورتات (Ports) وحالة الاتصال.</td></tr>
+                    <tr><td><strong>3. Application Layer</strong></td><td>تطبيق أو برنامج أو خدمة محددة.</td></tr>
+                    <tr><td><strong>4. Context Aware</strong></td><td>المستخدم، الجهاز، الدور، نوع التطبيق، وملف التهديد.</td></tr>
+                    <tr><td><strong>5. Proxy Server</strong></td><td>روابط المواقع (URLs)، الدومينات، وأنواع الميديا.</td></tr>
+                    <tr><td><strong>6. Reverse Proxy</strong></td><td>بيقف قدام سيرفرات الويب لحمايتها وإخفائها وتوزيع الحمل.</td></tr>
+                    <tr><td><strong>7. NAT Firewall</strong></td><td>يخفي عناوين الـ IP الخاصة داخل الشبكة المحلية.</td></tr>
+                    <tr><td><strong>8. Host-based Firewall</strong></td><td>يتحكم في البورتات واستدعاءات النظام على جهاز واحد فقط.</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="trap-card"><strong>Which One? (أسئلة السلايد المباشرة):</strong> LAN بتشارك نت واحد ← <code class="inline">NAT Firewall</code> • ويندوز يقفل وصول برنامج ← <code class="inline">Host-based Firewall</code> • منع مواقع قمار ← <code class="inline">Proxy Server</code>!</div>
+            `
+          },
+          {
+            id: 'l4-ids',
+            num: '02',
+            title: 'فحص البورتات، IDS vs IPS، Zero-Day، و AMP Threat Grid',
+            html: `
+              <div class="analogy-card"><strong>أشهر تشبيه عملي:</strong> <strong>IDS</strong> = كاميرا مراقبة بره الخط (<code class="inline">Offline</code>) بتصوّر وتطلّع إنذار من غير ما تعطّل الحركة • <strong>IPS</strong> = ضابط واقف جوه البوابة (<code class="inline">Inline</code>) بيمنع أي خطر فوراً • <strong>DLP</strong> = أمن تفتيش شنط عند الخروج!</div>
+              <div class="duo-grid">
+                <div class="duo-card amber"><h4>IDS — كشف وإنذار فقط</h4><p>بيفحص الترافيك ضد القواعد والتوقيعات، بيسجّل ويطلّع alert <strong>بدون ما يعمل blocking</strong>. بيتحط <strong>Offline</strong> (عبر Port Mirroring) عشان ميزوّدش Latency.</p></div>
+                <div class="duo-card rose"><h4>IPS — منع نشط فوري</h4><p>بيعمل <strong>block/deny</strong> لأي ترافيك يطابق توقيع خبيث. بيتحط <strong>Inline</strong> في مسار الشبكة. المفتوح المصدر: <strong>Snort</strong> • التجاري: <strong>Cisco Sourcefire</strong>.</p></div>
+              </div>
+              <div class="prose-card">
+                <p><strong>Port Scanning (4.1.5):</strong> أداة الفحص المحلي <strong>Zenmap / Nmap</strong>. حالات البورت الثلاثة: <code class="inline">Open / Accepted</code> (يعني ممكن الوصول إليه أو استغلاله!) • <code class="inline">Closed / Denied / Not Listening</code> • <code class="inline">Filtered / Dropped / Blocked</code>. البورتات الشهيرة المفتوحة خارجياً (<code class="inline">21, 22, 25, 80, 443, 3389</code>) معناها إن فيه port forwarding أو سيرفر شغال جوه الشبكة الخاصة. (جرّبهم في فاحص البورتات بالمختبر!)</p>
+                <p><strong>Zero-Day Attacks:</strong> ثغرات بتتستغل قبل ما ينزل ليها باتش. والـ DDoS صعب في الرصد عشان الترافيك من مئات الآلاف من الـ zombies بيبان شبه طبيعي.</p>
+                <p><strong>Cisco AMP Threat Grid (الـ 4 فرق المستفيدة):</strong> SOC (بيانات دقيقة قابلة للتنفيذ)، Incident Response (معلومات جنائية سليمة)، Threat Intelligence (تحسين استباقي للبنية التحتية)، وSecurity Infrastructure Engineering (استجابة أسرع وأوتوماتيكية).</p>
+              </div>
+              <div class="clean-list">
+                <h4>الـ 13 ممارسة مثلى للأمن (NIST &amp; SANS — 4.1.10)</h4>
+                <ul>
+                  <li>1) تقييم المخاطر • 2) وضع سياسة أمنية • 3) أمن مادي • 4) أمن الموارد البشرية (background checks).</li>
+                  <li>5) عمل واختبار الباك أب • 6) التحديثات والباتشات • 7) التحكم في الوصول • 8) اختبار الاستجابة للحوادث دورياً.</li>
+                  <li>9) أدوات مراقبة وتحليل الشبكة • 10) أجهزة أمن الشبكة • 11) حماية شاملة للأجهزة الطرفية • 12) توعية المستخدمين (<strong>SANS Institute</strong>) • 13) تشفير البيانات (بما فيها الإيميل).</li>
+                </ul>
+              </div>
+            `
+          },
+          {
+            id: 'l4-behavior',
+            num: '03',
+            title: 'المنهج السلوكي، NetFlow، الـ Pentesting، وإدارة المخاطر (4.2)',
+            html: `
+              <div class="prose-card">
+                <p><strong>Behavior-Based Security &amp; Honeypots:</strong> مراقبة تدفقات الاتصال؛ وأي انحراف عن خط الأساس (<code class="inline">baseline</code>) معناه شذوذ أو تهديد. الـ <strong>Honeypots</strong> هي فخاخ (decoys) بتجذب المهاجمين عشان نرصد ونحلّل سلوكهم.</p>
+                <p><strong>NetFlow:</strong> بيجمع بيانات التدفق من السويتشات والراوترات والفايروول ويبعتها لـ collector لبناء baseline بأكتر من <strong>90 خاصية</strong> (زي IP وPort المصدر والوجهة، بروتوكول Layer 3، TOS/DSCP، وعدد الحزم والبايتات).</p>
+              </div>
+              <div class="clean-list">
+                <h4>خطوات اختبار الاختراق الـ 5 بالترتيب (Pentesting — 4.2.3)</h4>
+                <ol>
+                  <li><strong>Planning:</strong> استطلاع سلبي ونشط (reconnaissance) وfootprinting.</li>
+                  <li><strong>Scanning:</strong> فحص البورتات والثغرات وenumeration.</li>
+                  <li><strong>Gaining Access:</strong> باستخدام payloads أو وصول مادي أو هندسة اجتماعية أو ثغرات ويب/سوفتوير/هاردوير.</li>
+                  <li><strong>Maintaining Access:</strong> البقاء مخفياً عبر backdoors أو Trojans أو rootkits أو قنوات سرية.</li>
+                  <li><strong>Analysis and Reporting:</strong> توثيق النتائج وتوصيات الإصلاح.</li>
+                </ol>
+              </div>
+              <div class="duo-grid">
+                <div class="duo-card amber"><h4>الـ 7 إجراءات وقت الاختراق (4.2.5)</h4><p>1) تواصل داخلي وخارجي. 2) كن صادق ومسؤول. 3) وضّح التفاصيل + تكلفة حماية الهوية. 4) اعرف السبب (forensics). 5) طبّق الدروس المستفادة. 6) افحص وافحص تاني (مفيش backdoors). 7) علّم ووعّي!</p></div>
+                <div class="duo-card teal"><h4>إدارة المخاطر (4 خطوات — 4.2.6)</h4><p><strong>قاعدة ذهبية:</strong> تكلفة الحماية لا تتعدى قيمة الأصل! الخطوات: (1) <code class="inline">Frame</code> تحديد التهديدات ← (2) <code class="inline">Assess</code> تقييم كمي (مالي) ونوعي (تشغيلي) ← (3) <code class="inline">Respond</code> إزالة/تخفيف/نقل/قبول ← (4) <code class="inline">Monitor</code> مراقبة مستمرة.</p></div>
+              </div>
+            `
+          },
+          {
+            id: 'l4-cisco',
+            num: '04',
+            title: 'منهج Cisco: CSIRT، Playbook، SIEM، DLP، و ISE (4.3)',
+            html: `
+              <div class="table-card">
+                <div class="table-title">أدوات ومفاهيم Cisco لإدارة الأمن</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>المصطلح</th><th>الوظيفة</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Cisco CSIRT</strong></td><td>فريق الاستجابة للحوادث (استباقي)؛ يتعاون مع FIRST, NSIE, DSIE, DNS-OARC. (أشهر الجهات الوطنية: CERT بجامعة Carnegie Mellon).</td></tr>
+                    <tr><td><strong>Security Playbook</strong></td><td>مجموعة استعلامات وتقارير متكررة لتوحيد كشف الحوادث والاستجابة ليها.</td></tr>
+                    <tr><td><strong>SIEM</strong></td><td>تجميع وتحليل التنبيهات واللوجز والبيانات اللحظية والتاريخية للاكتشاف المبكر.</td></tr>
+                    <tr><td><strong>DLP</strong></td><td>منع تسريب البيانات في حالاتها التلاتة: <strong>in use</strong>، و<strong>in motion</strong>، و<strong>at rest</strong>.</td></tr>
+                    <tr><td><strong>ISE &amp; TrustSec</strong></td><td>تطبيق التحكم في الوصول المبني على الأدوار (<strong>RBAC</strong>).</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="doctor-card">
+                <div class="doctor-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <div>
+                  <div class="doctor-q">لو الدكتور قالك: إيه الفرق بين IDS و IPS و SIEM و DLP؟</div>
+                  <div class="doctor-a">«IDS كشف وإنذار فقط Offline، وIPS منع نشط Inline. أما SIEM فبيجمع ويربط اللوجز والإنذارات، وDLP بيحمي البيانات وهي in use وin motion وat rest.»</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: 'L5',
+        pages: 31,
+        enTitle: 'Will Your Future be in Cybersecurity',
+        arTitle: 'القانون، الأخلاقيات، الشهادات والمستقبل',
+        subtitle: 'كل الـ 31 صفحة: الجوانب القانونية التلاتة، الأسئلة الأخلاقية الخمسة (STOP/WAIT)، مواثيق الأخلاقيات، الشهادات المهنية الخمسة، وموارد التوظيف وCyberSeek.',
+        sections: [
+          {
+            id: 'l5-legal',
+            num: '01',
+            title: 'القانون والأخلاقيات (5.1) — مش كل قانوني أخلاقي!',
+            html: `
+              <div class="analogy-card"><strong>تشبيه إشارة المرور:</strong> قبل أي قرار شاكك فيه اسأل الـ 5 أسئلة الأخلاقية: أي <strong>«No»</strong> ← إشارة حمراء <strong>STOP</strong> فوراً! أي <strong>«Not sure»</strong> ← إشارة صفراء <strong>WAIT</strong> واسأل مديرك أو Legal أو HR! (جرّب محاكي القرار الأخلاقي في المختبر).</div>
+              <div class="table-card">
+                <div class="table-title">الـ 3 جوانب قانونية (3 Legal Aspects)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>الجانب</th><th>المبدأ الأساسي</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Personal — شخصي</strong></td><td>«مجرد إنك تقدر تعمل الحاجة، مش معناه إنك لازم تعملها» — كل اختراق بيسيب أثر!</td></tr>
+                    <tr><td><strong>Corporate — شركات</strong></td><td>الالتزام بالقوانين الوطنية؛ لو مش متأكد افترض إن الفعل غير قانوني واستشير Legal أو HR.</td></tr>
+                    <tr><td><strong>International — دولي</strong></td><td>الإنترنت بلا حدود جغرافية وسهل إخفاء المصدر. بيتشكّل من: ممارسة الدول، <strong>opinio juris</strong>، والمعاهدات الدولية.</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="clean-list">
+                <h4>الـ 5 أسئلة للفحص الأخلاقي + مواثيق الأخلاقيات</h4>
+                <ol>
+                  <li>هل الفعل قانوني؟ (<em>Is it legal?</em>)</li>
+                  <li>هل يتوافق مع سياسة الشركة؟ (<em>Company policy?</em>)</li>
+                  <li>هل هو في مصلحة الشركة وأصحاب المصلحة؟ (<em>Favorable for stakeholders?</em>)</li>
+                  <li>هل هيكون عادي لو كل الناس عملته؟ (<em>Okay if everyone did it?</em>)</li>
+                  <li>هل هيعمل عنوان خبر إيجابي؟ (<em>Positive news headline?</em>)</li>
+                </ol>
+                <p style="margin-top:10px; font-size:13.5px; color:var(--text-2);"><strong>مواثيق مذكورة:</strong> <code class="inline">ISSA Codes of Ethics</code> و <code class="inline">Cisco Code of Business Conduct</code>.</p>
+              </div>
+            `
+          },
+          {
+            id: 'l5-certs',
+            num: '02',
+            title: 'الشهادات المهنية الـ 5 ومسار CyberSeek (5.2)',
+            html: `
+              <div class="table-card">
+                <div class="table-title">الـ 5 شهادات مهنية (5 Certifications)</div>
+                <div class="table-scroll"><table class="clean">
+                  <thead><tr><th>الشهادة</th><th>المستوى</th><th>أهم تفصيلة للامتحان</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>CCST Cybersecurity</strong></td><td>Entry</td><td><strong>لا تنتهي صلاحيتها (Does not expire)</strong></td></tr>
+                    <tr><td><strong>CompTIA Security+</strong></td><td>Entry</td><td>تطابق <strong>U.S. DoD Directive 8570.01-M</strong></td></tr>
+                    <tr><td><strong>EC-Council CEH</strong></td><td>Intermediate</td><td>تركّز على اختبار الثغرات بشكل قانوني ومشروع</td></tr>
+                    <tr><td><strong>ISC2 CISSP</strong></td><td>Advanced</td><td>الأكثر شهرة؛ تتطلب <strong>خبرة ≥ 5 سنين</strong></td></tr>
+                    <tr><td><strong>CyberOps Associate</strong></td><td>Associate</td><td>مخصصة لمحللي الـ <strong>SOC</strong></td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="prose-card">
+                <p><strong>موارد التوظيف:</strong> منصة <strong>Networking Academy Talent Bridge</strong> (على <code class="inline">netacad.com</code> لبناء السيرة الذاتية والتحضير للمقابلات ووظائف Cisco وشركائها)، بالإضافة لـ 4 محركات بحث وظائف: <code class="inline">Indeed</code> • <code class="inline">LinkedIn</code> • <code class="inline">Monster</code> • <code class="inline">CareerBuilder</code>.</p>
+                <p><strong>مسار CyberSeek:</strong> 4 درجات وظيفية بالترتيب: <strong>Feeder Roles ← Starting-Level ← Mid-Level ← Advanced-Level</strong>، وبيعرض الرواتب ونطاقات الوظائف (<code class="inline">&lt; 10,000</code> • <code class="inline">10,000–30,000</code> • <code class="inline">&gt; 40,000</code>).</p>
+              </div>
+              <div class="source-note"><strong>ملاحظة من الماتريال:</strong> نص المحاضرة الخامسة بيقول «3 محركات وظائف» لكن السلايد فعلياً بتذكر <strong>4 محركات</strong> (Indeed, LinkedIn, Monster, CareerBuilder).</div>
+              <div class="doctor-card">
+                <div class="doctor-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <div>
+                  <div class="doctor-q">لو الدكتور قالك: أنهي شهادة مبتنتهيش، وأنهي واحدة بتحتاج 5 سنين خبرة؟</div>
+                  <div class="doctor-a">«شهادة CCST Cybersecurity لا تنتهي صلاحيتها، أما CISSP فبتحتاج خبرة 5 سنين أو أكتر. وSecurity+ بتطابق توجيه DoD 8570.01-M، وCyberOps Associate لمحللي الـ SOC.»</div>
+                </div>
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    const FLASHCARDS = [
+      { id: 'c1', lec: 1, q: '3 pillars of the CIA Triad & their primary mechanism?', hint: 'تشفير، هاش، توافر.', a: 'Confidentiality (Encryption), Integrity (Hashing), Availability (Redundancy/uptime).', note: 'سرية = محدش يشوف، سلامة = محدش يعدل، توافر = دايماً شغال.' },
+      { id: 'c2', lec: 1, q: 'Vulnerability vs. Exploit vs. Patch?', hint: 'ثغرة / كود / تصليح.', a: 'Vulnerability = flaw • Exploit = code leveraging flaw • Patch = update fixing flaw.', note: 'ثلاثي أساسي في تعريفات L1.' },
+      { id: 'c3', lec: 1, q: 'White Hat vs. Gray Hat vs. Black Hat?', hint: 'الإذن والنية.', a: 'White = authorized • Gray = no permission, usually benign • Black = illegal for gain.', note: 'Amateurs = script kiddies بأدوات جاهزة.' },
+      { id: 'c4', lec: 1, q: 'Which breach hit a children’s smart toy maker?', hint: 'لعبة أطفال.', a: 'Vtech.', note: 'LastPass = باسوردات، Equifax = تقارير ائتمان.' },
+      { id: 'c5', lec: 1, q: 'What was Stuxnet?', hint: 'حرب سيبرانية.', a: 'Modular cyberwarfare malware using stolen digital certs to damage Iran’s nuclear plant.', note: 'أشهر مثال لـ Cyberwarfare.' },
+      { id: 'c6', lec: 2, q: 'Virus vs. Worm vs. Trojan Horse?', hint: 'مين بينسخ نفسه ومين متنكر؟', a: 'Virus needs user activation • Worm self-replicates standalone • Trojan hides intent & does NOT replicate.', note: 'مثال Worm: Code Red (300k سيرفر / 19 ساعة).' },
+      { id: 'c7', lec: 2, q: 'Why does a Rootkit need a full wipe & reinstall?', hint: 'بيغير في إيه؟', a: 'Modifies the OS, escalates privileges, leaves a backdoor & hides from forensics.', note: 'أخطر نوع للتنظيف.' },
+      { id: 'c8', lec: 2, q: 'Password Spraying vs. Brute-Force?', hint: 'كثير من الحسابات vs كل الحروف.', a: 'Spraying: few common PWs across MANY accounts (no lockout). Brute-Force: every combo.', note: 'Rainbow attack = hash tables جاهزة.' },
+      { id: 'c9', lec: 2, q: 'Name the 3 hardware vulnerabilities in Lecture 2.', hint: 'رام + ٢ معالج.', a: 'Rowhammer (RAM), Meltdown (all memory), Spectre (other apps).', note: 'Meltdown & Spectre = side-channel من Google.' },
+      { id: 'c10', lec: 2, q: 'What is MitMo & its named malware example?', hint: 'بيسرق كود SMS.', a: 'Man-In-The-Mobile capturing 2-step SMS codes; example: ZeuS.', note: 'جزء من On-Path Attacks.' },
+      { id: 'c11', lec: 3, q: 'Is hiding the Wi-Fi SSID enough for security?', hint: 'لأ طبعاً!', a: 'No! Change default SSID/password, enable WPA2, update against KRACKs & use VPN.', note: 'KRACKs = Key Reinstallation Attacks (2017).' },
+      { id: 'c12', lec: 3, q: '3 core NIST 800-63-3 password guidelines?', hint: 'الطول + إيه الممنوع؟', a: '8–64 chars, block common PWs, no arbitrary rules, no hints, no forced expiration, allow spaces/viewing.', note: 'NIST بتشجع الطول والبساطة.' },
+      { id: 'c13', lec: 3, q: 'What color are encrypted files in Windows EFS?', hint: 'لون مميز.', a: 'Green (أخضر).', note: 'من Properties → Advanced.' },
+      { id: 'c14', lec: 3, q: 'Permanent deletion tools for Win, Linux & macOS?', hint: '3 أدوات.', a: 'Windows: SDelete • Linux: Shred • Mac OS X: Secure Empty Trash.', note: 'الضمان 100% = تدمير فيزيائي + مسح الكلاود.' },
+      { id: 'c15', lec: 3, q: 'Main limitation of Private Browsing modes?', hint: 'لسه مين بيراقبك؟', a: 'Deletes cookies/history on close, but browser fingerprinting & routers can still track you.', note: 'InPrivate / Incognito / Private window / Private browsing.' },
+      { id: 'c16', lec: 4, q: 'Compare IDS vs. IPS (action + placement).', hint: 'Offline vs Inline.', a: 'IDS: detect/alert ONLY, Offline (port mirroring). IPS: actively BLOCK, Inline.', note: 'Snort (مفتوح) • Sourcefire (تجاري Cisco).' },
+      { id: 'c17', lec: 4, q: 'NAT Firewall vs. Proxy vs. Host-based?', hint: 'IPs / URLs / 1 PC.', a: 'NAT hides private IPs • Proxy filters URLs/domains • Host-based protects 1 computer.', note: 'أسئلة Which One المباشرة في L4.' },
+      { id: 'c18', lec: 4, q: '3 port states in Nmap/Zenmap?', hint: 'مفتوح/مقفول/مفلتر.', a: 'Open/Accepted • Closed/Denied/Not Listening • Filtered/Dropped/Blocked.', note: 'منافذ مشهورة: 21, 22, 25, 80, 443, 3389.' },
+      { id: 'c19', lec: 4, q: 'SIEM vs. DLP vs. Honeypot?', hint: 'لوجز / 3 حالات / طُعم.', a: 'SIEM: logs/alerts correlation • DLP: data in use/motion/rest • Honeypot: decoy luring attackers.', note: 'ISE & TrustSec لتطبيق RBAC.' },
+      { id: 'c20', lec: 4, q: '5 steps of Pentesting & 4 steps of Risk Mgmt?', hint: 'Planning... / Frame...', a: 'Pentest: Planning, Scanning, Gaining, Maintaining, Reporting. Risk: Frame, Assess, Respond, Monitor.', note: 'تكلفة الحماية ≤ قيمة الأصل.' },
+      { id: 'c21', lec: 5, q: 'Which cert NEVER expires, & which needs ≥5 yrs?', hint: 'CCST vs CISSP.', a: 'CCST Cybersecurity never expires • ISC2 CISSP needs ≥ 5 years experience.', note: 'Security+ = DoD Directive 8570.01-M.' },
+      { id: 'c22', lec: 5, q: 'Ethical check flowchart: "No" vs. "Not sure"?', hint: 'إشارة مرور.', a: 'Any "No" → STOP. Any "Not sure" → WAIT & consult manager/Legal/HR.', note: 'قانوني مش دايماً أخلاقي.' },
+      { id: 'c23', lec: 5, q: 'What 3 things shape International Cyber Law?', hint: 'ممارسة / اعتقاد / معاهدات.', a: 'Country practice, opinio juris, and international treaties.', note: 'الإنترنت بلا حدود جغرافية.' },
+      { id: 'c24', lec: 5, q: 'Who is CyberOps Associate made for?', hint: 'فريق مراقبة.', a: 'SOC cybersecurity analysts.', note: 'EC-Council CEH = lawful vulnerability testing.' },
+      { id: 'c25', lec: 5, q: '4 pathway tiers in CyberSeek?', hint: '4 درجات.', a: 'Feeder Roles → Starting-Level → Mid-Level → Advanced-Level.', note: 'مع نطاقات وظائف <10k, 10-30k, >40k.' }
+    ];
+
+    const QUIZ = [
+      { lec: 1, src: 'L1 • CIA', q: 'Which mechanism primarily supports Integrity in the CIA Triad?', opts: ['Encryption', 'Hashing', 'Redundancy', 'Firewalls'], ans: 1, exp: 'Hashing detects unauthorized edits (Integrity).', trap: 'Encryption = Confidentiality • Redundancy = Availability.' },
+      { lec: 1, src: 'L1 • Hackers', q: 'Breaks in WITHOUT permission, no malicious intent, reports flaw:', opts: ['White Hat', 'Gray Hat', 'Black Hat', 'Script Kiddie'], ans: 1, exp: 'Gray Hats lack permission even when intent isn’t malicious.', trap: 'White Hats ALWAYS have permission.' },
+      { lec: 1, src: 'L1 • Breaches', q: 'Password manager breached exposing emails, reminders & auth hashes:', opts: ['Equifax', 'Vtech', 'LastPass', 'Stuxnet'], ans: 2, exp: 'LastPass is the password manager case study.', trap: 'Vtech = kids toys • Equifax = credit.' },
+      { lec: 1, src: 'L1 • Terms', q: 'Code/command that takes advantage of a vulnerability:', opts: ['Patch', 'Asset', 'Exploit', 'Policy'], ans: 2, exp: 'Exploit uses the vulnerability; Patch fixes it.', trap: 'Vulnerability is the flaw itself.' },
+      { lec: 2, src: 'L2 • @Apollo', q: 'Best username(s) for @Apollo eLearning?', opts: ['jdoe1990', 'jdoe.IT', 'jane.doe', 'j.doe12 and jdoe'], ans: 3, exp: 'Slides mark j.doe12 and jdoe as correct!', trap: 'Never add birth year, dept (IT) or full name.' },
+      { lec: 2, src: 'L2 • Test Yourself', q: 'Stranger asks you to hold a secure door open:', opts: ['DoS', 'SEO poisoning', 'Social engineering', 'Spraying'], ans: 2, exp: 'Official slide answer: C. Social engineering (Tailgating).', trap: 'Physical trickery is still social engineering.' },
+      { lec: 2, src: 'L2 • Test Yourself', q: 'Browser error: "Your connection was interrupted. A network change was detected."', opts: ['DoS', 'SEO poisoning', 'Rootkit', 'Trojan'], ans: 0, exp: 'Official slide answer: A. DoS.', trap: 'Disrupting availability = DoS.' },
+      { lec: 2, src: 'L2 • Test Yourself', q: 'Top Google result redirects to a fake antivirus ad:', opts: ['DoS', 'SEO poisoning', 'Ransomware', 'Buffer overflow'], ans: 1, exp: 'Official slide answer: B. SEO poisoning.', trap: 'Manipulating search rankings = SEO poisoning.' },
+      { lec: 2, src: 'L2 • Test Yourself', q: 'Network password emailed in plain text:', opts: ['Weakness in security practice', 'Access control problem', 'Non-validated input', 'Race condition'], ans: 0, exp: 'Official slide answer: A. Weakness in security practice.', trap: 'Plain-text passwords = weak practice.' },
+      { lec: 2, src: 'L2 • Test Yourself', q: 'Former employees still access the customer database:', opts: ['Weak practice', 'Access control problem', 'Non-validated input', 'Race condition'], ans: 1, exp: 'Official slide answer: B. Access control problem.', trap: 'Leftover permissions = Access control.' },
+      { lec: 2, src: 'L2 • Test Yourself', q: 'New users log in with a wrongly formatted email address:', opts: ['Buffer overflow', 'Access control', 'Non-validated input', 'Weak practice'], ans: 2, exp: 'Official slide answer: C. Non-validated input.', trap: 'Bad input accepted = Non-validated input.' },
+      { lec: 2, src: 'L2 • Malware', q: 'Attaches to executables, needs user activation, spreads via USB/email:', opts: ['Worm', 'Virus', 'Trojan Horse', 'Bot'], ans: 1, exp: 'Virus needs user activation; Worm self-replicates standalone.', trap: 'Trojan doesn’t self-replicate.' },
+      { lec: 2, src: 'L2 • HW Vulns', q: 'Targets RAM capacitors via repeated row access:', opts: ['Meltdown', 'Spectre', 'Rowhammer', 'SYNful Knock'], ans: 2, exp: 'Rowhammer targets RAM; Meltdown & Spectre target CPUs.', trap: 'SYNful Knock is a Cisco IOS SW flaw.' },
+      { lec: 3, src: 'L3 • ToS', q: 'In the @Apollo photo lab, Terms of Service act as a:', opts: ['Casual tip', 'Legally binding contract', 'Optional guide', 'Temp license'], ans: 1, exp: 'Option 3: legally binding contract.', trap: 'Default privacy settings are often open!' },
+      { lec: 3, src: 'L3 • IoT', q: 'Best practice for rarely updated home IoT devices:', opts: ['Hide SSID only', 'Turn off WPA2', 'Isolated network', 'Use public Wi-Fi'], ans: 2, exp: 'Place IoT on an isolated network.', trap: 'Hiding SSID alone is insufficient.' },
+      { lec: 3, src: 'L3 • NIST', q: 'Recommended by NIST 800-63-3:', opts: ['Password hints', 'Forced expiration', '8–64 chars & view while typing', 'Secret questions'], ans: 2, exp: 'NIST favors length & usability, no hints/rotation.', trap: 'Hints & secret questions are discouraged.' },
+      { lec: 3, src: 'L3 • Deletion', q: 'Linux tool for permanently overwriting deleted blocks:', opts: ['SDelete', 'Shred', 'Secure Empty Trash', 'Snort'], ans: 1, exp: 'Win: SDelete • Linux: Shred • Mac: Secure Empty Trash.', trap: 'Snort is an IDS/IPS.' },
+      { lec: 3, src: 'L3 • EFS', q: 'In Windows EFS, encrypted files appear in which color?', opts: ['Blue', 'Red', 'Green', 'Yellow'], ans: 2, exp: 'Windows EFS highlights encrypted items in green.', trap: 'Tied to the user account.' },
+      { lec: 4, src: 'L4 • Which One?', q: 'LAN sharing 1 internet connection by hiding private IPs:', opts: ['Proxy', 'Host-based', 'NAT Firewall', 'Reverse Proxy'], ans: 2, exp: 'NAT Firewall masquerades private IPs.', trap: 'Proxy filters URLs.' },
+      { lec: 4, src: 'L4 • Which One?', q: 'Blocking gambling URLs across an organization:', opts: ['NAT Firewall', 'Proxy Server', 'Host-based Firewall', 'IDS'], ans: 1, exp: 'Proxy Server filters URLs, domains, and media types.', trap: 'Host-based protects 1 PC.' },
+      { lec: 4, src: 'L4 • IDS/IPS', q: 'Sits OFFLINE (port mirroring) to detect & alert WITHOUT blocking:', opts: ['IPS', 'IDS', 'DLP', 'VPN'], ans: 1, exp: 'IDS is passive/offline → zero latency.', trap: 'IPS sits INLINE and blocks.' },
+      { lec: 4, src: 'L4 • Tools', q: 'Protects data in use, in motion, and at rest:', opts: ['SIEM', 'DLP', 'NetFlow', 'Nmap'], ans: 1, exp: 'Data Loss Prevention (DLP) covers all 3 states.', trap: 'SIEM correlates logs.' },
+      { lec: 4, src: 'L4 • Pentest', q: 'Correct order of the 5 Penetration Testing steps:', opts: ['Scanning → Planning → Gaining → Maintaining → Report', 'Planning → Scanning → Gaining Access → Maintaining Access → Analysis & Reporting', 'Gaining → Scanning → Planning → Report → Maintaining', 'Planning → Maintaining → Scanning → Report → Gaining'], ans: 1, exp: 'Always start with Planning (recon & footprinting).', trap: 'Scanning comes after Planning.' },
+      { lec: 5, src: 'L5 • Certs', q: 'Which certification satisfies U.S. DoD Directive 8570.01-M?', opts: ['CCST', 'CompTIA Security+', 'EC-Council CEH', 'CyberOps Associate'], ans: 1, exp: 'Security+ meets DoD 8570.01-M; CCST never expires.', trap: 'CISSP requires ≥5 yrs experience.' },
+      { lec: 5, src: 'L5 • Certs', q: 'Which certification does NOT expire?', opts: ['CISSP', 'CEH', 'CCST Cybersecurity', 'Security+'], ans: 2, exp: 'Cisco Certified Support Technician (CCST) does not expire.', trap: 'CyberOps Associate is for SOC analysts.' }
+    ];
+
+    const PORTS = [
+      { port: '21', name: 'FTP', desc: 'نقل الملفات بين الأجهزة (غير مشفّر — خطر لو اتنقل عليه باسوردات).' },
+      { port: '22', name: 'SSH', desc: 'دخول آمن ومشفّر للتحكم في السيرفرات والأجهزة عن بُعد.' },
+      { port: '25', name: 'SMTP', desc: 'بروتوكول إرسال الإيميلات بين السيرفرات.' },
+      { port: '80', name: 'HTTP', desc: 'تصفح الويب العادي (غير مشفّر — سهل يحصل عليه On-Path / Sniffing).' },
+      { port: '443', name: 'HTTPS', desc: 'تصفح الويب الآمن المشفّر.' },
+      { port: '3389', name: 'RDP', desc: 'التحكم في سطح مكتب Windows عن بُعد (هدف مشهور للـ Brute-Force).' }
+    ];
+
+    const ETH_QUESTIONS = [
+      'هل الفعل قانوني؟ (Is it legal?)',
+      'هل يتوافق مع سياسة الشركة؟ (Company policy?)',
+      'هل هو في مصلحة الشركة وأصحاب المصلحة؟',
+      'هل هيبقى عادي لو كل الناس عملته؟',
+      'هل هيعمل عنوان خبر إيجابي؟'
+    ];
+
+    const CHEAT_QA = [
+      ['1. إيه هو مثلث CIA وآلية كل ركن؟', 'Confidentiality (<code class="inline">Encryption</code>) • Integrity (<code class="inline">Hashing</code>) • Availability (<code class="inline">Redundancy / Uptime</code>).'],
+      ['2. إيه الفرق بين Vulnerability و Exploit و Patch؟', '<code class="inline">Vulnerability</code> الثغرة • <code class="inline">Exploit</code> الكود اللي بيستغلها • <code class="inline">Patch</code> التحديث اللي بيقفلها.'],
+      ['3. أشهر 3 اختراقات في L1؟', '<strong>LastPass</strong> (باسوردات وHashes) • <strong>Vtech</strong> (ألعاب أطفال) • <strong>Equifax</strong> (ثغرة ويب + تصيّد) • <strong>Stuxnet</strong> (حرب سيبرانية).'],
+      ['4. إيه الفرق بين Virus و Worm و Trojan و Rootkit؟', 'Virus محتاج مستخدم • Worm ينسخ نفسه • Trojan متنكر بدون نسخ • Rootkit يعدّل النظام ويستخبى (فورمات).'],
+      ['5. Password Spraying vs. Brute-Force vs. Rainbow؟', 'Spraying: باسوردات قليلة على حسابات كتير • Brute-Force: كل التركيبات • Rainbow: جداول Hashes جاهزة.'],
+      ['6. ثغرات الهاردوير التلاتة في L2؟', '<code class="inline">Rowhammer</code> (RAM) • <code class="inline">Meltdown</code> (قراءة ذاكرة النظام كلها) • <code class="inline">Spectre</code> (بيانات تطبيقات تانية).'],
+      ['7. إزاي أمسح بيانات نهائياً حسب النظام؟', 'Windows: <code class="inline">SDelete</code> • Linux: <code class="inline">Shred</code> • Mac OS X: <code class="inline">Secure Empty Trash</code> • ضمان 100%: تدمير فيزيائي + كلاود.'],
+      ['8. إيه أهم قيود Incognito و ToS؟', 'Incognito مش بيمنع fingerprinting ولا الراوتر • ToS عقد ملزم قانونياً • ملفات Windows EFS لونها <strong>أخضر</strong>.'],
+      ['9. إيه الفرق بين IDS و IPS و SIEM و DLP و ISE؟', 'IDS (كشف Offline) • IPS (منع Inline) • SIEM (لوجز وإنذارات) • DLP (in use/motion/rest) • ISE (RBAC).'],
+      ['10. أنهي Firewall لأي سيناريو؟', 'LAN بمشاركة نت = <code class="inline">NAT</code> • منع مواقع = <code class="inline">Proxy</code> • جهاز واحد = <code class="inline">Host-based</code> • إخفاء سيرفرات ويب = <code class="inline">Reverse Proxy</code>.'],
+      ['11. خطوات Pentesting الـ 5 وإدارة المخاطر الـ 4؟', 'Pentest: Planning → Scanning → Gaining → Maintaining → Reporting. Risk: Frame → Assess → Respond → Monitor.'],
+      ['12. فروقات الشهادات الـ 5 + STOP/WAIT؟', 'CCST لا تنتهي • Security+ (DoD 8570.01-M) • CEH (اختبار قانوني) • CISSP (≥5 سنين) • CyberOps (SOC). أي No = STOP، أي Not sure = WAIT.']
+    ];
+
+    const GOLDEN_WORDS = [
+      ['CIA Triad', 'سرية • سلامة • توافر'],
+      ['Rootkit', 'يعدّل النظام (فورمات)'],
+      ['MitMo (ZeuS)', 'يسرق كود الـ SMS'],
+      ['KRACKs (2017)', 'ثغرة WPA2'],
+      ['IDS / IPS', 'كاميرا / ضابط بوابة'],
+      ['DLP', 'استخدام • نقل • تخزين'],
+      ['NetFlow', '>90 خاصية للـ Baseline'],
+      ['STOP / WAIT', 'No = قف • Not sure = اسأل']
+    ];
+
+    let state = {
+      theme: 'light',
+      view: 'lessons',
+      lecId: 1,
+      doneLecs: [],
+      labTab: 'quiz',
+      pwPicks: [],
+      pwMsg: '',
+      pwOk: null,
+      selPort: '22',
+      ethAns: ['yes','yes','yes','yes','yes'],
+      quizFilter: 'all',
+      quizIdx: 0,
+      quizPicked: null,
+      quizScore: 0,
+      quizDone: false,
+      cardFilter: 'all',
+      cardLec: 'all',
+      cardIdx: 0,
+      cardFlipped: false,
+      showHint: false,
+      cardStatus: {}
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      if (saved.theme) state.theme = saved.theme;
+      if (Array.isArray(saved.doneLecs)) state.doneLecs = saved.doneLecs;
+      if (saved.cardStatus && typeof saved.cardStatus === 'object') state.cardStatus = saved.cardStatus;
+      if (saved.lecId) state.lecId = saved.lecId;
+    } catch (e) {}
+
+    function save() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          theme: state.theme,
+          doneLecs: state.doneLecs,
+          cardStatus: state.cardStatus,
+          lecId: state.lecId
+        }));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const sun = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+      const moon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+      const ic = state.theme === 'dark' ? sun : moon;
+      document.getElementById('theme-btn').innerHTML = ic;
+      document.getElementById('mob-theme-btn').innerHTML = ic;
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme();
+      save();
+    }
+
+    function renderSidebar() {
+      document.getElementById('prog-label').textContent = `${state.doneLecs.length} / ${LECTURES.length}`;
+      document.getElementById('prog-fill').style.width = `${Math.round((state.doneLecs.length / LECTURES.length) * 100)}%`;
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === state.view);
+      });
+
+      const listEl = document.getElementById('lesson-list');
+      listEl.innerHTML = LECTURES.map(l => {
+        const active = state.view === 'lessons' && state.lecId === l.id;
+        const done = state.doneLecs.includes(l.id);
+        return `
+          <button class="lesson-item ${active ? 'active' : ''} ${done ? 'done' : ''}" data-lec="${l.id}">
+            <span class="lesson-num">${done ? '✓' : l.code}</span>
+            <span class="lesson-item-text">
+              <div class="lesson-item-title">${l.arTitle}</div>
+              <div class="lesson-item-sub">${l.pages} صفحة • ${l.sections.length} أقسام</div>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-lec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.view = 'lessons';
+          state.lecId = Number(btn.dataset.lec);
+          closeDrawer();
+          save();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      const mob = document.getElementById('mobile-sub');
+      if (state.view === 'lessons') mob.textContent = `محاضرة ${state.lecId} من ${LECTURES.length}`;
+      else if (state.view === 'lab') mob.textContent = 'المختبر التفاعلي';
+      else if (state.view === 'cards') mob.textContent = 'كروت المراجعة (25)';
+      else mob.textContent = 'برشامة الامتحان';
+    }
+
+    function renderLesson() {
+      const l = LECTURES.find(x => x.id === state.lecId) || LECTURES[0];
+      const isDone = state.doneLecs.includes(l.id);
+      const hasPrev = l.id > 1;
+      const hasNext = l.id < LECTURES.length;
+
+      const root = document.getElementById('view-root');
+      root.innerHTML = `
+        <div class="kicker"><span class="dot"></span><span>${l.code} • ${l.pages} صفحة • ${l.enTitle}</span></div>
+        <div class="head-row">
+          <h1 class="page-title">${l.arTitle}</h1>
+          <button class="done-toggle ${isDone ? 'is-done' : ''}" id="toggle-done">
+            <span>${isDone ? '✓' : '○'}</span>
+            <span>${isDone ? 'فهمتها تمام' : 'علّم كمكتملة'}</span>
+          </button>
+        </div>
+        <p class="page-subtitle">${l.subtitle}</p>
+
+        <div class="jump-bar">
+          ${l.sections.map(s => `<a href="#${s.id}" class="jump-pill">${s.num} · ${s.title.split('(')[0].trim()}</a>`).join('')}
+        </div>
+
+        ${l.sections.map(s => `
+          <section class="sec" id="${s.id}">
+            <div class="sec-head">
+              <span class="sec-num">${s.num}</span>
+              <h2 class="sec-title">${s.title}</h2>
+            </div>
+            ${s.html}
+          </section>
+        `).join('')}
+
+        <div class="lesson-footer">
+          <button class="nav-step-btn" id="prev-lec" ${hasPrev ? '' : 'disabled'}>→ المحاضرة السابقة</button>
+          <span class="kbd-hint">تقدر تقلّب بأسهم الكيبورد</span>
+          <button class="nav-step-btn primary" id="next-lec">
+            ${hasNext ? 'المحاضرة اللي بعدها ←' : 'افتح البرشامة ←'}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('toggle-done').addEventListener('click', () => {
+        const idx = state.doneLecs.indexOf(l.id);
+        if (idx >= 0) state.doneLecs.splice(idx, 1);
+        else state.doneLecs.push(l.id);
+        save();
+        render();
+      });
+
+      const prevBtn = document.getElementById('prev-lec');
+      if (prevBtn && hasPrev) prevBtn.addEventListener('click', () => {
+        state.lecId = l.id - 1; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('next-lec').addEventListener('click', () => {
+        if (!state.doneLecs.includes(l.id)) state.doneLecs.push(l.id);
+        if (hasNext) state.lecId = l.id + 1;
+        else state.view = 'cheat';
+        save();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function getFilteredQuiz() {
+      return state.quizFilter === 'all' ? QUIZ : QUIZ.filter(q => q.lec === Number(state.quizFilter));
+    }
+
+    function renderLab() {
+      const root = document.getElementById('view-root');
+      let body = '';
+
+      if (state.labTab === 'pw') {
+        const target = ['Password', '3trawberry', 'K4km9n2R', 'H$1gh#7iD@3'];
+        const options = ['K4km9n2R', 'H$1gh#7iD@3', 'Password', '3trawberry'];
+        body = `
+          <div class="prose-card">
+            <p style="color:var(--text-2); margin-bottom:6px;">اضغط على كلمات السر بالترتيب من <strong>الأضعف للأقوى</strong> (أقصر وقت كسر → أطول وقت كسر):</p>
+            <div class="pw-grid">
+              ${options.map(pw => {
+                const pos = state.pwPicks.indexOf(pw);
+                const picked = pos >= 0;
+                return `<button class="pw-btn ${picked ? 'picked' : ''}" data-pw="${pw}" ${picked ? 'disabled' : ''}>
+                  ${picked ? `<span class="pw-order-badge">${pos + 1}</span>` : ''}${pw}
+                </button>`;
+              }).join('')}
+            </div>
+            ${state.pwMsg ? `<div class="${state.pwOk ? 'quiz-fb' : 'trap-card'}" style="margin-top:10px;">${state.pwMsg}</div>` : ''}
+            <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+              <button class="nav-step-btn" id="pw-reset">إعادة المحاولة</button>
+            </div>
+          </div>
+        `;
+      } else if (state.labTab === 'ports') {
+        const cur = PORTS.find(p => p.port === state.selPort) || PORTS[0];
+        body = `
+          <div class="ports-grid">
+            ${PORTS.map(p => `
+              <button class="port-tile ${p.port === state.selPort ? 'active' : ''}" data-port="${p.port}">
+                <div class="port-num">${p.port}</div>
+                <div class="port-name">${p.name}</div>
+              </button>
+            `).join('')}
+          </div>
+          <div class="prose-card">
+            <div class="kicker" style="margin-bottom:6px;"><span class="dot"></span><span class="mono">Port ${cur.port} • ${cur.name}</span></div>
+            <p>${cur.desc}</p>
+          </div>
+        `;
+      } else if (state.labTab === 'eth') {
+        const hasNo = state.ethAns.includes('no');
+        const hasUnsure = state.ethAns.includes('unsure');
+        const vCls = hasNo ? 'stop' : hasUnsure ? 'wait' : 'go';
+        const vTxt = hasNo
+          ? 'STOP — إشارة حمراء! فيه إجابة بـ No، وقّف الفعل فوراً.'
+          : hasUnsure
+            ? 'WAIT — إشارة صفراء! فيه إجابة Not sure، استشير مديرك أو Legal أو HR.'
+            : 'GO — إشارة خضراء! القرار متوافق مع القانون والأخلاق والسياسة.';
+        body = `
+          <div class="prose-card">
+            <p style="color:var(--text-2); margin-bottom:10px;">جرّب إشارة المرور الأخلاقية من المحاضرة الخامسة (L5 • ص 14):</p>
+            ${ETH_QUESTIONS.map((q, i) => `
+              <div class="eth-row">
+                <div class="eth-q">${i + 1}. ${q}</div>
+                <div class="eth-btns">
+                  <button class="eth-btn yes ${state.ethAns[i]==='yes'?'active':''}" data-ei="${i}" data-ev="yes">Yes</button>
+                  <button class="eth-btn unsure ${state.ethAns[i]==='unsure'?'active':''}" data-ei="${i}" data-ev="unsure">Not sure</button>
+                  <button class="eth-btn no ${state.ethAns[i]==='no'?'active':''}" data-ei="${i}" data-ev="no">No</button>
+                </div>
+              </div>
+            `).join('')}
+            <div class="eth-verdict ${vCls}">${vTxt}</div>
+          </div>
+        `;
+      } else {
+        const list = getFilteredQuiz();
+        if (state.quizIdx >= list.length) state.quizIdx = 0;
+
+        body = `
+          <div class="filter-row">
+            <div class="pill-filter">
+              <button class="chip-btn ${state.quizFilter === 'all' ? 'active' : ''}" data-qf="all">الكل (${QUIZ.length})</button>
+              ${[1,2,3,4,5].map(n => `<button class="chip-btn ${state.quizFilter === String(n) ? 'active' : ''}" data-qf="${n}">L${n}</button>`).join('')}
+            </div>
+            ${!state.quizDone ? `<span style="font-size:13px; color:var(--text-muted);">سؤال ${state.quizIdx + 1} / ${list.length} • الدرجة: <strong style="color:var(--text)">${state.quizScore}</strong></span>` : ''}
+          </div>
+        `;
+
+        if (state.quizDone) {
+          const pct = Math.round((state.quizScore / list.length) * 100);
+          body += `
+            <div class="quiz-card" style="text-align:center; padding:40px 24px;">
+              <div class="kicker" style="justify-content:center;"><span class="dot"></span><span>خلصت الاختبار</span></div>
+              <h2 style="font-size:28px; font-weight:700; margin-bottom:8px;">نتيجتك: ${state.quizScore} / ${list.length} (${pct}%)</h2>
+              <p style="color:var(--text-2); margin-bottom:22px;">${pct >= 80 ? 'ممتاز جداً — مستواك ثابت في الأسئلة الرسمية!' : 'بداية قوية — راجع فخاخ الامتحان والكروت وجرّب تاني.'}</p>
+              <button class="nav-step-btn primary" id="quiz-restart">إعادة الاختبار</button>
+            </div>
+          `;
+        } else {
+          const item = list[state.quizIdx];
+          const letters = ['A', 'B', 'C', 'D'];
+          body += `
+            <div class="quiz-card">
+              <span class="quiz-src">${item.src}</span>
+              <div class="quiz-q">${item.q}</div>
+              <div class="quiz-opts">
+                ${item.opts.map((o, i) => {
+                  let cls = '';
+                  if (state.quizPicked !== null) {
+                    if (i === item.ans) cls = 'correct';
+                    else if (i === state.quizPicked) cls = 'wrong';
+                  }
+                  return `<button class="quiz-opt ${cls}" data-opt="${i}" ${state.quizPicked !== null ? 'disabled' : ''}>
+                    <span class="opt-letter">${letters[i]}</span><span>${o}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+              ${state.quizPicked !== null ? `
+                <div class="quiz-fb">
+                  <div><strong>الشرح:</strong> <span class="ltr">${item.exp}</span></div>
+                  <div class="trap-line"><strong>خلي بالك من الفخ:</strong> <span class="ltr">${item.trap}</span></div>
+                </div>
+                <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+                  <button class="nav-step-btn primary" id="quiz-next">${state.quizIdx + 1 < list.length ? 'السؤال اللي بعده ←' : 'شوف نتيجتك ←'}</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+      }
+
+      root.innerHTML = `
+        <div class="kicker"><span class="dot"></span><span>تطبيق عملي</span></div>
+        <h1 class="page-title" style="margin-bottom:18px;">المختبر التفاعلي</h1>
+        <div class="sub-tabs">
+          <button class="sub-tab ${state.labTab === 'quiz' ? 'active' : ''}" data-lt="quiz">اختبار الامتحان (25)</button>
+          <button class="sub-tab ${state.labTab === 'pw' ? 'active' : ''}" data-lt="pw">رتّب الباسوردات</button>
+          <button class="sub-tab ${state.labTab === 'ports' ? 'active' : ''}" data-lt="ports">فاحص البورتات</button>
+          <button class="sub-tab ${state.labTab === 'eth' ? 'active' : ''}" data-lt="eth">القرار الأخلاقي</button>
+        </div>
+        ${body}
+      `;
+
+      root.querySelectorAll('[data-lt]').forEach(b => {
+        b.addEventListener('click', () => { state.labTab = b.dataset.lt; renderLab(); });
+      });
+
+      if (state.labTab === 'pw') {
+        const target = ['Password', '3trawberry', 'K4km9n2R', 'H$1gh#7iD@3'];
+        root.querySelectorAll('[data-pw]').forEach(b => {
+          b.addEventListener('click', () => {
+            const val = b.dataset.pw;
+            if (val === target[state.pwPicks.length]) {
+              state.pwPicks.push(val);
+              state.pwOk = true;
+              state.pwMsg = state.pwPicks.length === target.length
+                ? 'ممتاز! الترتيب الصح: <span class="mono">Password → 3trawberry → K4km9n2R → H$1gh#7iD@3</span>.'
+                : `صح! اختار اللي بعده (${state.pwPicks.length} من 4).`;
+            } else {
+              state.pwOk = false;
+              state.pwMsg = 'لأ دي أقوى من المطلوب دلوقتي — ابدأ بكلمة القاموس، بعدين رقم بدل حرف، بعدين عشوائي، بعدين رموز.';
+            }
+            renderLab();
+          });
+        });
+        document.getElementById('pw-reset').addEventListener('click', () => {
+          state.pwPicks = []; state.pwMsg = ''; state.pwOk = null; renderLab();
+        });
+      } else if (state.labTab === 'ports') {
+        root.querySelectorAll('[data-port]').forEach(b => {
+          b.addEventListener('click', () => { state.selPort = b.dataset.port; renderLab(); });
+        });
+      } else if (state.labTab === 'eth') {
+        root.querySelectorAll('[data-ei]').forEach(b => {
+          b.addEventListener('click', () => {
+            state.ethAns[Number(b.dataset.ei)] = b.dataset.ev;
+            renderLab();
+          });
+        });
+      } else {
+        root.querySelectorAll('[data-qf]').forEach(b => {
+          b.addEventListener('click', () => {
+            state.quizFilter = b.dataset.qf;
+            state.quizIdx = 0; state.quizPicked = null; state.quizScore = 0; state.quizDone = false;
+            renderLab();
+          });
+        });
+        if (state.quizDone) {
+          document.getElementById('quiz-restart').addEventListener('click', () => {
+            state.quizIdx = 0; state.quizPicked = null; state.quizScore = 0; state.quizDone = false; renderLab();
+          });
+        } else {
+          const list = getFilteredQuiz();
+          root.querySelectorAll('[data-opt]').forEach(b => {
+            b.addEventListener('click', () => {
+              const p = Number(b.dataset.opt);
+              state.quizPicked = p;
+              if (p === list[state.quizIdx].ans) state.quizScore += 1;
+              renderLab();
+            });
+          });
+          const nx = document.getElementById('quiz-next');
+          if (nx) nx.addEventListener('click', () => {
+            if (state.quizIdx + 1 < list.length) { state.quizIdx += 1; state.quizPicked = null; }
+            else { state.quizDone = true; }
+            renderLab();
+          });
+        }
+      }
+    }
+
+    function getFilteredCards() {
+      return FLASHCARDS.filter(c => {
+        const ml = state.cardLec === 'all' || c.lec === Number(state.cardLec);
+        const ms = state.cardFilter === 'all' ||
+          (state.cardFilter === 'ok' && state.cardStatus[c.id] === 'ok') ||
+          (state.cardFilter === 'again' && state.cardStatus[c.id] === 'again');
+        return ml && ms;
+      });
+    }
+
+    function renderCards() {
+      const root = document.getElementById('view-root');
+      const deck = getFilteredCards();
+      if (state.cardIdx >= deck.length) state.cardIdx = 0;
+      const card = deck[state.cardIdx];
+      const okCount = FLASHCARDS.filter(c => state.cardStatus[c.id] === 'ok').length;
+
+      root.innerHTML = `
+        <div class="kicker"><span class="dot"></span><span>ثبتت ${okCount} من ${FLASHCARDS.length}</span></div>
+        <h1 class="page-title" style="margin-bottom:16px;">كروت المراجعة</h1>
+
+        <div class="filter-row">
+          <div class="pill-filter">
+            <button class="chip-btn ${state.cardLec === 'all' ? 'active' : ''}" data-cl="all">الكل</button>
+            ${[1,2,3,4,5].map(n => `<button class="chip-btn ${state.cardLec === String(n) ? 'active' : ''}" data-cl="${n}">L${n}</button>`).join('')}
+          </div>
+          <div class="pill-filter">
+            <button class="chip-btn ${state.cardFilter === 'all' ? 'active' : ''}" data-cf="all">كل الحالات</button>
+            <button class="chip-btn ${state.cardFilter === 'again' ? 'active' : ''}" data-cf="again">مراجعة</button>
+            <button class="chip-btn ${state.cardFilter === 'ok' ? 'active' : ''}" data-cf="ok">ثبتت</button>
+          </div>
+        </div>
+
+        ${!deck.length ? `
+          <div class="prose-card" style="text-align:center; padding:38px 20px; color:var(--text-2);">
+            مفيش كروت مطابقة للفلتر ده حالياً. جرّب تختار «الكل».
+          </div>
+        ` : `
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+            <span>كارت ${state.cardIdx + 1} من ${deck.length}</span>
+            <button class="chip-btn" id="hint-toggle">${state.showHint ? 'إخفاء التلميح' : 'تلميح بالعربي'}</button>
+          </div>
+          <div class="card-stage">
+            <div class="flip-card ${state.cardFlipped ? 'flipped' : ''}" id="flip-card">
+              <div class="card-face front">
+                <div class="card-top"><span>L${card.lec}</span><span>سؤال المراجعة</span></div>
+                <div class="card-center ltr">${card.q}</div>
+                ${state.showHint ? `<div class="card-note">${card.hint}</div>` : `<div class="card-foot-hint">اضغط على الكارت (أو Space) لقلب الإجابة</div>`}
+              </div>
+              <div class="card-face back">
+                <div class="card-top"><span>L${card.lec}</span><span>الإجابة</span></div>
+                <div class="card-center ltr" style="font-size:clamp(15.5px,2vw,18px);">${card.a}</div>
+                <div class="card-note">${card.note}</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="act-btn again" id="mark-again">لسه شوية — راجعهالي</button>
+            <button class="act-btn good" id="mark-ok">ثبتت تمام ✓</button>
+          </div>
+        `}
+      `;
+
+      root.querySelectorAll('[data-cl]').forEach(b => {
+        b.addEventListener('click', () => { state.cardLec = b.dataset.cl; state.cardIdx = 0; state.cardFlipped = false; state.showHint = false; renderCards(); });
+      });
+      root.querySelectorAll('[data-cf]').forEach(b => {
+        b.addEventListener('click', () => { state.cardFilter = b.dataset.cf; state.cardIdx = 0; state.cardFlipped = false; state.showHint = false; renderCards(); });
+      });
+      const ht = document.getElementById('hint-toggle');
+      if (ht) ht.addEventListener('click', (e) => { e.stopPropagation(); state.showHint = !state.showHint; renderCards(); });
+      const fc = document.getElementById('flip-card');
+      if (fc) fc.addEventListener('click', () => {
+        state.cardFlipped = !state.cardFlipped;
+        fc.classList.toggle('flipped', state.cardFlipped);
+      });
+      const mark = (st) => {
+        if (!card) return;
+        state.cardStatus[card.id] = st;
+        state.cardFlipped = false;
+        state.showHint = false;
+        const nextDeck = getFilteredCards();
+        state.cardIdx = nextDeck.length ? (state.cardIdx + 1) % nextDeck.length : 0;
+        save(); render();
+      };
+      const aBtn = document.getElementById('mark-again');
+      const oBtn = document.getElementById('mark-ok');
+      if (aBtn) aBtn.addEventListener('click', () => mark('again'));
+      if (oBtn) oBtn.addEventListener('click', () => mark('ok'));
+    }
+
+    function renderCheat() {
+      const root = document.getElementById('view-root');
+      root.innerHTML = `
+        <div class="kicker"><span class="dot"></span><span>صفحة واحدة رايقة</span></div>
+        <h1 class="page-title" style="margin-bottom:8px;">برشامة قبل الامتحان بـ 5 دقائق</h1>
+        <p class="page-subtitle">زتونة الـ 5 محاضرات (339 صفحة) في 12 سؤال حاسم + قاموس أهم 8 مصطلحات.</p>
+
+        <section class="sec">
+          <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">الـ 12 نقطة الحاسمة</h2></div>
+          <div class="qa-list">
+            ${CHEAT_QA.map(([q, a]) => `<div class="qa-row"><div class="qa-q">${q}</div><div class="qa-a">${a}</div></div>`).join('')}
+          </div>
+        </section>
+
+        <section class="sec">
+          <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">قاموس الـ 8 مصطلحات الذهبية</h2></div>
+          <div class="vocab-grid">
+            ${GOLDEN_WORDS.map(([en, ar]) => `<div class="vocab-card"><div class="en">${en}</div><div class="ar">${ar}</div></div>`).join('')}
+          </div>
+        </section>
+
+        <div class="heart-note">
+          <strong>كلمة من القلب قبل ما تدخل:</strong><br>
+          الأمن السيبراني مش حفظ كلام إنجليزي مرصوص — كل مصطلح وراه فكرة يومية بسيطة. اقرأ السؤال بهدوء، فرّق بين المقصود والفخ، وربنا يوفقك ويكرمك!
+        </div>
+      `;
+    }
+
+    function render() {
+      renderSidebar();
+      if (state.view === 'lessons') renderLesson();
+      else if (state.view === 'lab') renderLab();
+      else if (state.view === 'cards') renderCards();
+      else renderCheat();
+    }
+
+    function openDrawer() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+    }
+
+    document.getElementById('theme-btn').addEventListener('click', toggleTheme);
+    document.getElementById('mob-theme-btn').addEventListener('click', toggleTheme);
+    document.getElementById('menu-btn').addEventListener('click', openDrawer);
+    document.getElementById('backdrop').addEventListener('click', closeDrawer);
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        closeDrawer();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (state.view === 'lessons') {
+        if (e.key === 'ArrowLeft' && state.lecId < LECTURES.length) {
+          state.lecId += 1; save(); render(); window.scrollTo({ top: 0 });
+        } else if (e.key === 'ArrowRight' && state.lecId > 1) {
+          state.lecId -= 1; save(); render(); window.scrollTo({ top: 0 });
+        }
+      } else if (state.view === 'cards' && e.code === 'Space') {
+        e.preventDefault();
+        const fc = document.getElementById('flip-card');
+        if (fc) { state.cardFlipped = !state.cardFlipped; fc.classList.toggle('flipped', state.cardFlipped); }
+      }
+    });
+
+    applyTheme();
+    render();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
   </script>
