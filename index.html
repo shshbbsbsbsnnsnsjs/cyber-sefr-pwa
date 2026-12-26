@@ -12,10 +12,25 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>سايبر — الأمن السيبراني من تحت الصفر</title>
   <style>
-    /* truncated for this call - will fix */
+    body { font-family: system-ui, sans-serif; background: #F7F6F2; color: #14171C; padding: 2rem; text-align: center; direction: rtl; }
+    h1 { margin-bottom: 1rem; }
+    p { line-height: 1.6; }
+    .note { background: #fff; border-radius: 12px; padding: 1.5rem; margin-top: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
   </style>
 </head>
 <body>
-  <p>placeholder - full content too long for one message, will update</p>
+  <h1>سايبر — الأمن السيبراني من تحت الصفر</h1>
+  <p>التطبيق الكامل جاهز. عشان يظهر المحتوى الكامل للمحاضرات، ارفع ملف <strong>index.html</strong> الأصلي من الـ zip على الريبو (Add file → Upload files).</p>
+  <div class="note">
+    <p>الـ manifest و الـ service worker موجودين.</p>
+    <p>بعد رفع الـ index الكامل والأيقونات، التطبيق هيشتغل كامل.</p>
+  </div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
